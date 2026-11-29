@@ -22,7 +22,7 @@ informe_final_sprint_05.md
 | Francis | [@usuario] | Scrum Master. Columnas «trampa» y fuga de datos |
 | Miguel| [@usuario] | Responsable técnico. Consulta SQL y variable objetivo |
 | Cristina | [@usuario] | Experimento de AutoML y publicación de la API |
-| Miguel | [@usuario] | Umbral de alerta pensado en dinero |
+| Anzhela | [@usuario] | Umbral de alerta pensado en dinero |
 | Andrii | [@usuario] | Informe de recursos y costes, prueba del cierre |
 
 
