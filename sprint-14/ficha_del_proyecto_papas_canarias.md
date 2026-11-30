@@ -3,7 +3,7 @@
 ## 1\. Equipo y roles iniciales
 
 - **Equipo:** 5 Green (Cristina, Miguel, Fran, Andri, Anzhela).  
-- **Roles iniciales:** Scrum Master (Miguel), Responsable técnico (Fran), Responsable de datos (Andri), Responsable de IA responsable (Cristina) y Documentación/entrega (Anzhela), con rotación al cierre de cada sprint (S14 \-\> S15 \-\> S16 \-\> S17).
+- **Roles iniciales:** Scrum Master (Miguel), Responsable técnico (Fran), Responsable de datos (Andri), Responsable de IA responsable (Anzhela) y Documentación/entrega (Cristina), con rotación al cierre de cada sprint (S14 \-\> S15 \-\> S16 \-\> S17).
 
 ## 2\. Brief y pregunta de negocio
 
