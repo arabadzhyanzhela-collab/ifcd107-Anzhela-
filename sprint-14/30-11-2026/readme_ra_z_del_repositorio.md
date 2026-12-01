@@ -20,7 +20,7 @@ Proyecto del brief **Salud de cultivos (hojas de papa / patata)** basado en el c
 
 ## Estado actual (Sprint 14\)
 
-- **Hecho:** descarga selectiva de las 2.152 imágenes de patata (1.000 *Early\_blight*, 1.000 *Late\_blight*, 152 *healthy*; 92,9 % enfermas, 536 hojas), EDA con escala `[0, 1]`, baseline con partición por hoja, ficha unificada y plan de datos/licencias (`CC BY-SA 3.0` según `README_HF.md`).  
+- **Hecho:** descarga selectiva de las 2.152 imágenes de patata (1.000 *Early\_blight*, 1.000 *Late\_blight*, 152 *healthy*; 92,9 % enfermas, 536 hojas), EDA con escala `[0, 1]`, baseline con partición por hoja, ficha unificada y plan de datos/licencias (`CC BY-SA 4.0` según `README_HF.md`).  
 - **Pendiente para S15–S17:** entrenamiento y comparación de modelos (S15), evaluación final en test una sola vez, prueba fuera de PlantVillage, demostrador y memoria técnica (S16), y defensa final (S17).
 
 ## Uso de IA
