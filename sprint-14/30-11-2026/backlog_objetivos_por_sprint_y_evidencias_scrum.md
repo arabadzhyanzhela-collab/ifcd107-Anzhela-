@@ -12,7 +12,7 @@
 | ID | Historia | Criterios de aceptación | Tam. | Sprint | Responsable | Estado |
 |---|---|---|---|---|---|---|
 | H1 | Como cliente quiero una pregunta con métrica para saber si el proyecto vale la pena | ① Ficha aprobada (`go`) en `sprint-14/ficha_proyecto.md` ② Umbral `F1_macro ≥ 0,80` y alcance *PlantVillage* vs. papas canarias claros | S | 14 | Anzhela | Hecho |
-| H2 | Como responsable de datos quiero documentar fuente y licencia y automatizar la descarga | ① `plan_datos_licencias.md` con licencia `CC BY-SA 3.0` (`README_HF.md`) ② `descargar_datos.py` con *sparse-checkout* y hash de commit | S | 14 | Andri | Hecho |
+| H2 | Como responsable de datos quiero documentar fuente y licencia y automatizar la descarga | ① `plan_datos_licencias.md` con licencia `CC BY-SA 4.0` (`README_HF.md`) ② `descargar_datos.py` con *sparse-checkout* y hash de commit | S | 14 | Andri | Hecho |
 | H3 | Como equipo queremos un EDA con fotos reales para conocer los datos y evitar fugas | ① `01_eda.ipynb` con escala `[0, 1]` ② 2.152 imágenes (92,9 % enfermas, 536 hojas), inspección de fondo y `inventario.csv` | M | 14 | Cristina | Hecho |
 | H4 | Como equipo queremos un baseline real sin fuga por hoja para poder comparar | ① `02_baseline.ipynb` con `GroupShuffleSplit` (`70/15/15`, `SEMILLA=42`) ② `Dummy F1_macro = 0,482` y regla `no_fiarse` | S | 14 | Cristina | Hecho |
 | H5 | Como responsable de IA responsable quiero registrar riesgos éticos, RGPD y AI Act | ① `riesgos_eticos.md` con checklist S14 ② ≥ 5 riesgos específicos incluyendo límite «no es papa canaria» | S | 14 | Miguel | Hecho |
@@ -29,7 +29,7 @@
 ## 3. Objetivo de cada sprint (Sprint Goal)
 | Sprint | Duración | Objetivo (una frase medible) | Hito |
 |---|---|---|---|
-| 14 | 3 días | Cerrar el plan del proyecto (`F1_macro ≥ 0,80`), contrastar licencia `CC BY-SA 3.0` y obtener el baseline real sin fuga por hoja (`Dummy F1_macro = 0,482`) con los 11 ficheros entregados en GitHub. | día 1 brief y ficha · día 2 go / no-go · cierre lun 30/11 14:00 |
+| 14 | 3 días | Cerrar el plan del proyecto (`F1_macro ≥ 0,80`), contrastar licencia `CC BY-SA 4.0` y obtener el baseline real sin fuga por hoja (`Dummy F1_macro = 0,482`) con los 11 ficheros entregados en GitHub. | día 1 brief y ficha · día 2 go / no-go · cierre lun 30/11 14:00 |
 | 15 | 3 días | Entrenar y comparar ≥ 3 modelos de imagen sobre la partición por hoja, seleccionar el candidato en validación (`F1_macro ≥ 0,80`) y generar su mapa de calor `explicacion_modelo.png` (2×3). | último día (jue 3/12): modelo candidato |
 | 16 | 3 días | Evaluar el candidato una sola vez en test, validar con fotos fuera de PlantVillage (`test_real/`), desplegar el demostrador con aviso «no fiarse / revisar» y cerrar memoria y model card. | último día (jue 10/12), 14:30: congelación |
 | 17 | 2 días | Comunicar los resultados y límites del modelo a un cliente no técnico en ≤ 12 diapositivas con defensa equilibrada entre los 5 integrantes del equipo. | día 1 (vie 11/12) ensayo · día 2 (lun 14/12) defensa |
