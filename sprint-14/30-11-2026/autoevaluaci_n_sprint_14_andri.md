@@ -5,7 +5,7 @@
 **Fecha:** 30/11/2026
 
 ## 1. Mi trabajo en el Sprint 14
-- Elaboración y actualización de `plan_datos_licencias.md`, contrastando la licencia `CC BY-SA 3.0` en `README_HF.md` de `spMohanty/PlantVillage-Dataset` y declarando el uso exclusivo del respaldo sintético como fallback técnico.
+- Elaboración y actualización de `plan_datos_licencias.md`, contrastando la licencia `CC BY-SA 4.0` en `README_HF.md` de `spMohanty/PlantVillage-Dataset` y declarando el uso exclusivo del respaldo sintético como fallback técnico.
 - Implementación de `descargar_datos.py` con clonado *sparse* de las tres carpetas de patata y registro del hash de commit para garantizar reproducibilidad.
 - Ejecución del EDA con las 2.152 imágenes reales, verificación de duplicados por MD5 y actualización de las proporciones reales (92,9 % enfermas, 7,1 % sanas).
 
