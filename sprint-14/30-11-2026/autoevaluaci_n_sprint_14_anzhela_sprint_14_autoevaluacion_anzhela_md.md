@@ -6,7 +6,7 @@
 
 ## 1. Mi trabajo en el Sprint 14
 - Coordinación del cierre del Sprint 14, reparto de tareas finales y seguimiento del tablero y ceremonias del equipo.
-- Unificación de la ficha del proyecto en Markdown (`sprint-14/ficha_proyecto.md`), alineando el umbral `F1_macro ≥ 0,80`, la licencia `CC BY-SA 3.0` y el alcance frente a *PlantVillage-Dataset* y las papas canarias.
+- Unificación de la ficha del proyecto en Markdown (`sprint-14/ficha_proyecto.md`), alineando el umbral `F1_macro ≥ 0,80`, la licencia `CC BY-SA 4.0` y el alcance frente a *PlantVillage-Dataset* y las papas canarias.
 - Revisión de coherencia entre documentación, cuadernos (`01_eda.ipynb`, `02_baseline.ipynb`) y ficheros de entrega en la raíz (`README.md`, `requirements.txt`).
 
 ## 2. Lo que ha ido bien y qué mejorar
