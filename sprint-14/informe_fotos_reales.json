@@ -1,0 +1,12 @@
+{
+  "hallazgo_borrador": [
+    "De 5 fotos reales, 2 se salen de lo habitual de PlantVillage en algún descriptor (brillo, contraste, verdor o marco).",
+    "En hojas de papa reales (3 fotos): Dummy acierta 2, regla de verdor 1 y logística 2. En validación de PlantVillage el punto de partida era distinto: compáralo con la ficha.",
+    "En fotos que NO son papa (2 fotos) el baseline contesta «sana» o «enferma» sin avisar de que no se fía en 1 de 2: no sabe decir «esto no es una hoja de papa». Es el riesgo de dominio de la ficha, ahora con evidencia.",
+    "Mediana de borde_std: PlantVillage 0.141 frente a 0.143 en las fotos propias (variación del color en el marco; un valor muy distinto indica otro tipo de fondo)."
+  ],
+  "n_fotos": 5,
+  "fuera_de_PV": 2,
+  "umbral_verdor": 0.0288,
+  "semilla": 42
+}
