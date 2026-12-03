@@ -1,0 +1,21 @@
+{
+  "modelo": "RandomForest_prof6",
+  "entrenado": "2026-12-03",
+  "semilla": 42,
+  "datos_hash": "dd7ab1f3",
+  "metrica": "AUC",
+  "valor_validacion": 0.843,
+  "valor_test": 0.815,
+  "variables": [
+    "brillo",
+    "contraste",
+    "verdor",
+    "origen"
+  ],
+  "versiones": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1"
+  }
+}
