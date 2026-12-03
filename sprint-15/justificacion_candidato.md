@@ -13,13 +13,21 @@ Este documento presenta la decisión metodológica para elegir el modelo que se 
 | **RandomForest (Por defecto)**| 0.796 ± 0.026 | ≈ 1.8 s | Media | Modelo robusto no lineal con ligero sobreajuste inicial |
 | **RandomForest (Profundidad 6)**| **0.843 ± 0.014** | ≈ 3.6 s | Media | **Modelo Ganador (Máximo AUC medio y menor dispersión)** |
 
-## 🔍 Justificación de la Elección del Candidato
+# Justificación del modelo candidato · Sprint 15 · Equipo 5 Green
 
-El modelo seleccionado como candidato final para este Sprint es el **RandomForest con Profundidad Máxima de 6** por las siguientes razones de ingeniería de software y ciencia de datos:
+## 1. Modelo seleccionado
+- **Candidato:** `RandomForest_prof6` (`max_depth=6`), evaluado sin tocar `X_test` hasta la evaluación final única.
+- **Regla de comparación y solape:** Dentro del solape de intervalos con otros bosques (`RF base`, `RF prof10`) y `HistGradientBoosting`, **no afirmamos que «sea el mejor» de forma absoluta, sino que no es peor y es más estable** (menor variabilidad entre particiones que alternativas más dispersas).
 
-1. **Estabilidad y Máximo Rendimiento**: Consigue la métrica media de validación más alta registrada (**0.843** de AUC) y ofrece la dispersión más baja de los modelos competitivos (**± 0.014**). Esto garantiza un comportamiento predecible y consistente ante variaciones en las imágenes de entrada.
-2. **Mitigación Activa del Sobreajuste (Overfitting)**: Al restringir la profundidad máxima a `max_depth=6`, evitamos que las hojas del bosque memoricen el ruido del set de entrenamiento, superando al RandomForest sin restricciones que tendía a la sobrememorización.
-3. **Control de Fugas**: Toda la optimización se realizó en base a las métricas del `registro.csv` de validación cruzada. El conjunto de prueba se mantuvo hermético.
+## 2. Métrica (`F1_macro` vs `AUC`) y partición por hoja (`clave_hoja`)
+- En el Sprint 14 se fijó `F1_macro`, y en el Sprint 15 incorporamos `AUC` para evaluar el orden de probabilidades; a partir de ahora reportamos **ambas métricas** (`AUC` y `F1_macro`) para mantener trazabilidad completa.
+- El dataset reúne **2.152 fotos correspondientes a 536 hojas** (~4 fotos por hoja, identificadas con `clave_hoja`). Al agrupar por `clave_hoja` (`StratifiedGroupKFold`), el `AUC` de `RF prof6` pasa de `0,832` (por foto) a **`0,817 ± 0,046` (por hoja)**, frente a `0,792` en `RF prof10` y `0,780` en `RF base`.
+- **Aclaración sobre fugas:** Aunque se excluya la columna `clave_hoja` de las variables de entrada, validar por foto permite que fotos de la misma hoja aparezcan en entrenamiento y validación; por ello, **no etiquetamos el proceso como «libre de fugas»**, sino que validamos por hoja (`StratifiedGroupKFold`) para evitar fuga entre fotos de una misma hoja.
+
+## 3. Desequilibrio de clases y limitaciones actuales
+- Existe un fuerte desequilibrio de clases: **2.000 hojas enfermas frente a 152 sanas (~93 % de clase mayoritaria)**.
+- Con `F1_macro`, el modelo ronda **`~0,48`**: acierta bien en hojas enfermas, pero **acierta casi ninguna hoja sana** si se usa el corte por defecto sin ajustar pesos o umbral.
+- **Limitaciones para el cliente:** No debe usarse como diagnóstico definitivo de hojas sanas sin revisión humana ni extrapolarse directamente a condiciones de campo distintas sin las pruebas previstas en el Sprint 16 (`02b_fotos_reales.ipynb`, `class_weight`, ajuste de umbral y evaluación siempre por hoja).
 
 ## 🎯 Evaluación Definitiva en el Conjunto de Test
 
