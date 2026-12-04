@@ -4,3 +4,7 @@ __pycache__/
 *.key
 *.pem
 .DS_Store
+datos/
+data/PlantVillage-Dataset/
+**/test_real/*.jpg
+**/test_real/*.png
