@@ -1,59 +1,114 @@
-# Equipo 5 Green · IFCD107 — ¿Hoja sana o enferma, y cuándo no fiarnos del modelo?
+# ¿Hoja de papa sana o enferma, y cuándo no fiarnos del modelo? · Equipo 5 Green
 
-Curso IFCD107 Especialista en Inteligencia Artificial · Cliente: TurisData Canarias · Brief 2 «Salud de cultivos» (hojas de papa / patata).
+> **Rama `referencia-s14-s15`:** versión de referencia de los Sprints 14 y 15, rehecha desde cero por el docente con ayuda de IA el 04/12/2026. Qué cambia y qué tiene que hacer el equipo: [`LEEME_REFERENCIA.md`](LEEME_REFERENCIA.md).
 
-Proyecto basado en el conjunto público *PlantVillage-Dataset* (https://github.com/spMohanty/PlantVillage-Dataset): distinguir hoja sana de enferma y activar un aviso de **«no fiarse / revisar»** ante incertidumbre o límites de dominio.
+**Brief:** 2 Cultivos · **Curso:** IFCD107 · Especialista en IA · **Defensa:** día 2 del Sprint 17 (14/12/2026)
 
-## Equipo
+## 1. El problema en 3 líneas
+- **Pregunta de negocio:** ¿podemos distinguir en una foto una hoja de papa sana de una enferma, y avisar cuando la respuesta no es de fiar?
+- **Decisión que apoya y para quién:** qué plantas revisar o tratar primero; para quien cultiva papas o el técnico que le asesora.
+- **Métrica de éxito:** negocio: hojas enfermas que no se escapan y hojas sanas que no se dan por enfermas · técnica: F1 macro · baseline: regla del verdor (0,742); umbral: por encima de 0,80 y 15 puntos sobre el baseline.
 
-| Persona | Usuario de GitHub | Rol en el sprint actual |
+## 2. Resultados en una tabla
+| Modelo | F1 macro (validación, 6 pliegues por hoja) | F1 macro en test | Tiempo | Notas |
+|---|---|---|---|---|
+| Baseline: siempre «enferma» | 0,481 ± 0,004 | — | < 1 s | No reconoce ninguna hoja sana |
+| Baseline: regla del verdor de la hoja | 0,742 ± 0,028 | 0,714 | 2 s | Una medida y un corte |
+| Regresión logística | 0,805 ± 0,055 | — | < 1 s | Reconoce 57 de cada 100 sanas |
+| Red neuronal (MLP) | 0,901 ± 0,029 | — | 3 s | La mejor media; empata con el candidato |
+| **Candidato: 15 vecinos más cercanos** | **0,888 ± 0,038** | **0,860** (de 0,49 a 0,98) | < 1 s | Detecta 99 de cada 100 enfermas y reconoce 75 de cada 100 sanas |
+
+El test se miró una sola vez y solo tiene 4 hojas sanas: por eso el margen es tan ancho. Detalle en `sprint-15/justificacion_candidato.md` y `sprint-15/registro.csv`.
+
+## 3. Estructura del repositorio
+```
+.
+├── README.md                  # este archivo
+├── requirements.txt           # versiones fijas
+├── data/                      # inventario y reparto por hoja (las fotos se descargan, no se suben)
+├── sprint-14/                 # ficha, plan de datos, 01_eda, 02_baseline, backlog, riesgos, descargar_datos.py
+├── sprint-15/                 # 03_modelos, registro.csv, justificación, modelo, metadatos, explicación
+├── sprint-16/                 # (en curso: evaluación, demostrador, model card y memoria)
+├── sprint-17/                 # (defensa)
+└── sprint-00/ … sprint-13/    # retos anteriores del curso
+```
+Cada `sprint-NN/` lleva además una hoja `autoevaluacion_nombre.md` por persona y, en los sprints 14 y 15, una carpeta `revision_docente/`. En `notebooks/` hay una prueba del equipo con una red de imágenes («Técnica de explicación»), que no forma parte de la entrega.
+
+## 4. Cómo reproducirlo (pasos exactos)
+**Requisitos:** Python 3.13 · Linux (probado) · sin GPU · `git` instalado.
+
+```bash
+git clone https://github.com/arabadzhyanzhela-collab/ifcd107-Anzhela-.git
+cd ifcd107-Anzhela-
+git checkout referencia-s14-s15
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python sprint-14/descargar_datos.py     # descarga las fotos de papa (unos 75 MB) y comprueba huella y licencia
+jupyter nbconvert --to notebook --execute --inplace sprint-14/01_eda.ipynb
+jupyter nbconvert --to notebook --execute --inplace sprint-14/02_baseline.ipynb
+jupyter nbconvert --to notebook --execute --inplace sprint-15/03_modelos.ipynb
+```
+Tiempo total aproximado: 5 minutos. **Semilla fija:** `SEMILLA = 42` (primera celda de cada cuaderno).
+
+**Qué debe salir:**
+- `01_eda.ipynb`: inventario con huella `3ef955b5`, «¿Sale igual que el que ya estaba guardado? True».
+- `02_baseline.ipynb`: en validación, F1 macro **0,486** para «siempre enferma» y **0,725** para la regla del verdor.
+- `03_modelos.ipynb`: candidato `Vecinos_15`, F1 macro **0,888 ± 0,038** en validación y **0,860** en test.
+
+**En Google Colab:** abrir el cuaderno desde GitHub y ejecutar antes esta celda, para que encuentre `data/`:
+```python
+!git clone -b referencia-s14-s15 https://github.com/arabadzhyanzhela-collab/ifcd107-Anzhela-.git
+%cd ifcd107-Anzhela-/sprint-14      # o sprint-15 para 03_modelos
+```
+Colab trae otras versiones de las bibliotecas. El reparto por hoja es el mismo, porque se lee de `data/particion_hojas.csv`. Comprobado también con scikit-learn 1.9.1, numpy 2.5.5 y pandas 3.1.2: salen las mismas cifras.
+
+## 5. Cómo lanzar el demostrador
+*(Se rellena en el Sprint 16.)*
+
+## 6. Datos y licencias
+| Conjunto | Fuente | Licencia | ¿Incluido en el repo? |
+|---|---|---|---|
+| PlantVillage-Dataset, carpetas de papa | https://github.com/spMohanty/PlantVillage-Dataset (versión `7f7ecc7`) | CC BY-SA 3.0 | Las fotos no (se descargan con el script). Las tablas de `data/` sí, con la misma licencia |
+
+**No hay datos personales** en el repositorio: son fotos de hojas, sin personas, lugar ni fecha.
+
+## 7. IA responsable (resumen)
+- Clasificación de riesgo (AI Act): **mínimo**. Datos personales: **no**.
+- Principales riesgos y medidas: el fondo de las fotos delata la clase (solo se usan medidas de la hoja), las fotos son de laboratorio (prueba con fotos propias en el Sprint 16) y hay muy pocas hojas sanas (se da su acierto aparte y con margen). Detalle en `sprint-14/riesgos_eticos.md`.
+- **Limitaciones y usos no permitidos:** solo hojas de papa sueltas sobre fondo liso; no distingue otras plantas ni otras enfermedades; la respuesta es orientativa y no sustituye a mirar la planta.
+- **Uso de IA:** en esta versión de referencia el código de los cuadernos y la redacción de los documentos se generaron con un asistente de IA por encargo del docente. **Se comprobó:** la licencia en la fuente (CC BY-SA 3.0, no 4.0), y que los cuadernos repiten las cifras desde un clon limpio. **Se cambió** lo que la IA hizo mal: una red con parada temprana que no aprendía, y la idea de que con la semilla bastaba para repetir el reparto. Detalle en `sprint-15/justificacion_candidato.md` (apartado 8). El equipo debe sustituir este párrafo por lo que haga y compruebe por su cuenta.
+
+## 8. Equipo y contribuciones
+| Persona | Usuario de GitHub | Rol (S14) | Roles S15 / S16 | Contribución principal |
+|---|---|---|---|---|
+| Miguel | mafg2681 | Scrum Master | *(por confirmar)* | *(por rellenar)* |
+| Fran | JFC2025 | Responsable técnico | *(por confirmar)* | *(por rellenar)* |
+| Andrii | andriicepia-crypto | Responsable de datos | *(por confirmar)* | *(por rellenar)* |
+| Cristina | cristinamercury | Responsable de IA responsable | *(por confirmar)* | *(por rellenar)* |
+| Anzhela | arabadzhyanzhela-collab | Documentación y entrega | *(por confirmar)* | *(por rellenar)* |
+
+Los roles del Sprint 14 son los de la ficha. La ficha, el backlog y los riesgos daban versiones distintas: el equipo tiene que fijar una sola. **Todas las personas** deben tener commits propios.
+
+## 9. Evidencias de metodología
+- Backlog y retrospectivas: `sprint-14/backlog_y_sprints.md`. Tablero: *(enlace o capturas, por añadir)*.
+
+## 10. Créditos y licencia del código
+Datos: Mohanty, Hughes y Salathé (2016), *PlantVillage-Dataset*, CC BY-SA 3.0. Librerías: numpy 2.4.6, pandas 2.2.3, scikit-learn 1.6.1, joblib 1.6.0, pillow 13.0.0, matplotlib 3.11.2. Licencia del código: *(por decidir por el equipo)*.
+
+## Revisión con la rúbrica
+**Revisado por:** *(pendiente: una persona del equipo que no haya escrito esa parte)* · **Fecha:** *(pendiente)*
+
+| Criterio | Nivel (1–4) | Prueba: una frase de lo que has comprobado |
 |---|---|---|
-| Anzhela | arabadzhyanzhela-collab | *(por confirmar por el equipo)* |
-| Andrii | andriicepia-crypto | *(por confirmar por el equipo)* |
-| Cristina | cristinamercury | *(por confirmar por el equipo)* |
-| Fran | JFC2025 | *(por confirmar por el equipo)* |
-| Miguel | mafg2681 | *(por confirmar por el equipo)* |
+| Corrección técnica | *(pendiente)* | |
+| Reproducibilidad | *(pendiente)* | |
+| Análisis y comunicación al cliente | *(pendiente)* | |
+| IA responsable | *(pendiente)* | |
 
-> Los roles aparecen con versiones distintas en la ficha, el backlog y los riesgos. El equipo debe fijar una sola y rellenar esta tabla (la rotación está en `sprint-14/backlog_y_sprints.md`).
-
-## Cómo está organizado
-
-- `sprint-NN/`: el entregable de cada sprint (cada carpeta, con su README o sus ficheros).
-- `sprint-14/`: `ficha_proyecto.md`, `plan_datos_licencias.md`, `backlog_y_sprints.md`, `riesgos_eticos.md`, `01_eda.ipynb`, `02_baseline.ipynb`, `descargar_datos.py`, `02b_fotos_reales.ipynb` y las autoevaluaciones.
-- `sprint-14/test_real/`: fotos propias y `fuentes.csv` (pendiente de rellenar con fotos propias y con licencia clara).
-- `sprint-15/`: `03_modelos.ipynb`, `registro.csv`, `justificacion_candidato.md`, `modelo_candidato.joblib`, `metadatos.json`, `explicacion_modelo.png`.
-- `data/`, `docs/`, `notebooks/`, `src/`: carpetas compartidas (la memoria técnica irá en `docs/` en el S16).
-
-## Cómo reproducirlo
-
-1. Clonar el repositorio y situarse en la raíz.
-2. Instalar dependencias: `pip install -r requirements.txt`.
-3. Descargar las carpetas de patata de PlantVillage: `python sprint-14/descargar_datos.py`.
-4. Ejecutar `sprint-14/01_eda.ipynb` de arriba abajo (`SEMILLA = 42`): genera el inventario y revisa calidad y fugas.
-5. Ejecutar `sprint-14/02_baseline.ipynb` de arriba abajo, con partición 70/15/15 agrupada por hoja.
-6. Ejecutar `sprint-15/03_modelos.ipynb` de arriba abajo con el inventario de `sprint-14/`.
-
-Versiones registradas: Python 3.13, numpy 2.4.6, pandas 2.2.3, scikit-learn 1.6.1.
-
-## Estado por sprint
-
-| Sprint | Entregable | Estado |
-|---|---|---|
-| 14 | Ficha, plan de datos, EDA, baseline, backlog y riesgos | Entregado, con correcciones pendientes |
-| 15 | Comparación de modelos, registro y candidato | Entregado, con correcciones pendientes |
-| 16 | Evaluación, demostrador, model card y memoria técnica | En curso (congelación 10/12, 14:30) |
-| 17 | Presentación y defensa | Pendiente |
-
-## Datos y licencia
-
-PlantVillage-Dataset (Hughes y Salathé; Mohanty et al., 2016). La licencia exacta debe comprobarse en la fuente original y quedar anotada igual en `ficha_proyecto.md` y `plan_datos_licencias.md` (hoy no coinciden). No se suben imágenes crudas ni datos personales.
-
-## Uso de IA
-
-Se ha utilizado asistencia de IA para redactar borradores, estructurar documentación y apoyar en código, revisando las salidas a mano. El detalle de qué se pidió, qué se comprobó y qué se cambió debe completarse por sprint.
+**Lo primero que mejoraríamos:** *(pendiente)*
 
 ## Reglas del equipo
-
 - Todos hacemos *commits*: tiene que aparecer cada integrante en el historial.
 - Cada fichero tiene una persona responsable; se edita, no se borra y se vuelve a subir.
 - **Nunca** subimos claves, contraseñas ni datos personales.

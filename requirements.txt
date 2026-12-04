@@ -1,8 +1,10 @@
-# Versiones registradas en sprint-15/metadatos.json y en los cuadernos del equipo
+# Versiones con las que se han ejecutado los cuadernos de los sprints 14 y 15 (Python 3.13.18)
 numpy==2.4.6
 pandas==2.2.3
 scikit-learn==1.6.1
-joblib
-pillow
-matplotlib
-# TODO (equipo): fijar la version de joblib, pillow y matplotlib con `pip freeze` en el Colab
+joblib==1.6.0
+pillow==13.0.0
+matplotlib==3.11.2
+# Para ejecutar los cuadernos fuera de Colab
+nbconvert==7.17.2
+ipykernel==7.4.0
