@@ -1,6 +1,6 @@
 # ¿Hoja de papa sana o enferma, y cuándo no fiarnos del modelo? · Equipo 5 Green
 
-> **Rama `referencia-s14-s15`:** versión de referencia de los Sprints 14 y 15, rehecha desde cero por el docente con ayuda de IA el 04/12/2026. Qué cambia y qué tiene que hacer el equipo: [`LEEME_REFERENCIA.md`](LEEME_REFERENCIA.md).
+> **Los Sprints 14 y 15 son una versión de referencia**, rehecha desde cero por el docente con ayuda de IA el 04/12/2026. Qué cambia y qué tiene que hacer el equipo: [`LEEME_REFERENCIA.md`](LEEME_REFERENCIA.md).
 
 **Brief:** 2 Cultivos · **Curso:** IFCD107 · Especialista en IA · **Defensa:** día 2 del Sprint 17 (14/12/2026)
 
@@ -40,7 +40,6 @@ Cada `sprint-NN/` lleva además una hoja `autoevaluacion_nombre.md` por persona 
 ```bash
 git clone https://github.com/arabadzhyanzhela-collab/ifcd107-Anzhela-.git
 cd ifcd107-Anzhela-
-git checkout referencia-s14-s15
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -58,7 +57,7 @@ Tiempo total aproximado: 5 minutos. **Semilla fija:** `SEMILLA = 42` (primera ce
 
 **En Google Colab:** abrir el cuaderno desde GitHub y ejecutar antes esta celda, para que encuentre `data/`:
 ```python
-!git clone -b referencia-s14-s15 https://github.com/arabadzhyanzhela-collab/ifcd107-Anzhela-.git
+!git clone https://github.com/arabadzhyanzhela-collab/ifcd107-Anzhela-.git
 %cd ifcd107-Anzhela-/sprint-14      # o sprint-15 para 03_modelos
 ```
 Colab trae otras versiones de las bibliotecas. El reparto por hoja es el mismo, porque se lee de `data/particion_hojas.csv`. Comprobado también con scikit-learn 1.9.1, numpy 2.5.5 y pandas 3.1.2: salen las mismas cifras.

@@ -1,6 +1,6 @@
-# Rama `referencia-s14-s15` · qué es y qué hacer con ella
+# Versión de referencia de los Sprints 14 y 15 · qué es y qué hacer con ella
 
-Versión de referencia de los Sprints 14 y 15 del equipo 5 Green, rehecha **desde cero** el 04/12/2026 por el docente con ayuda de un asistente de IA. Parte de la rama `reorganizacion`. No es trabajo del equipo: es un punto de partida correcto para que el equipo lo ejecute, lo entienda, lo firme y siga con el Sprint 16.
+Versión de referencia de los Sprints 14 y 15 del equipo 5 Green, rehecha **desde cero** el 04/12/2026 por el docente con ayuda de un asistente de IA. Se preparó en la rama `referencia-s14-s15`, ya fusionada en `main`. No es trabajo del equipo: es un punto de partida correcto para que el equipo lo ejecute, lo entienda, lo firme y siga con el Sprint 16.
 
 ## Qué se ha rehecho
 | Fichero | Qué cambia |
@@ -24,7 +24,7 @@ Versión de referencia de los Sprints 14 y 15 del equipo 5 Green, rehecha **desd
 6. **La red neuronal «no funcionaba»** por la parada temprana, no porque no sirviera.
 7. **Documentos que no coincidían** entre sí ni con los cuadernos (cifras, roles, rutas de Colab, modelo descrito).
 
-## Qué se ha quitado de esta rama (sigue en la rama `reorganizacion`)
+## Qué se ha quitado (sigue en el historial de Git)
 - `sprint-14/02b_fotos_reales.ipynb`, sus dos gráficos, `informe_fotos_reales.json` y `sprint-14/test_real/`: la prueba con 5 fotos de internet sin licencia, hecha con el baseline antiguo. Hay que repetirla en el Sprint 16 con fotos propias.
 - `sprint-15/revisar04/`: la revisión que el equipo subió el 04/12, que seguía con las medidas de la foto entera.
 - `sprint-14/inventario_papas_pv.csv`: sustituido por el de `data/`.
