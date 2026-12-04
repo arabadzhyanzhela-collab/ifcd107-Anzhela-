@@ -1,60 +1,65 @@
-# Ficha del proyecto · Equipo 5 Green
+# Ficha de proyecto · Equipo 5 Green
 
-## 1\. Equipo y roles iniciales
+**Equipo:** 5 Green · **Fecha:** 04/12/2026 · **Versión:** 3 (rehecha tras el EDA con la hoja separada del fondo; qué cambió, al final)
 
-- **Equipo:** 5 Green (Cristina, Miguel, Fran, Andri, Anzhela).  
-- **Roles iniciales:** Scrum Master (Miguel), Responsable técnico (Fran), Responsable de datos (Andri), Responsable de IA responsable (Cristina) y Documentación/entrega (Anzhela), con rotación al cierre de cada sprint (S14 \-\> S15 \-\> S16 \-\> S17).
+## 1. Equipo y roles iniciales
+| Persona | Rol en el Sprint 14 | Rotación prevista (S15 / S16) |
+|---|---|---|
+| Miguel | Scrum Master | *(por confirmar por el equipo)* |
+| Fran | Responsable técnico | *(por confirmar por el equipo)* |
+| Andrii | Responsable de datos | *(por confirmar por el equipo)* |
+| Cristina | Responsable de IA responsable | *(por confirmar por el equipo)* |
+| Anzhela | Documentación y entrega | *(por confirmar por el equipo)* |
 
-## 2\. Brief y pregunta de negocio
+## 2. Brief elegido y pregunta de negocio
+- **Brief:** 2 Cultivos (hojas de papa).
+- **Pregunta de negocio en una frase:** ¿podemos distinguir en una foto una hoja de papa sana de una enferma, y avisar cuando la respuesta no es de fiar, para que el agricultor decida qué plantas revisar primero?
 
-- **Brief elegido:** Salud de cultivos — Monitoreo de la salud de las plantas de papa o  patata (Solanum tuberosum ) (*«¿Hoja sana o enferma, y cuándo no fiarnos del modelo?»*).  
-- **Pregunta de negocio (en una frase):Ayudamos al personal técnico y agricultor de papas canarias a priorizar qué parcelas o plantas revisar o tratar con un modelo que distingue hojas sanas y enfermas e indica cuándo no fiarse de la predicción, evaluado con ROC-AUC, F1_macro y revisión humana en casos dudosos frente a un baseline simple.
+## 3. Cliente y decisión que se apoyará
+- **Quién usará el resultado:** la persona que cultiva papas o el técnico que la asesora.
+- **Decisión concreta que mejorará:** qué plantas revisar o tratar primero y qué fotos enseñar a un técnico. **Hoy, sin el modelo,** se recorre la parcela mirando hoja por hoja: lleva tiempo y depende de la luz y de la experiencia de quien mira.
 
-## 3\. Cliente y decisión
+## 4. Datos
+| Fuente (enlace) | Licencia | Tamaño | Variables clave | Limitaciones previstas |
+|---|---|---|---|---|
+| [PlantVillage-Dataset](https://github.com/spMohanty/PlantVillage-Dataset), carpetas de papa (Mohanty, Hughes y Salathé, 2016) | CC BY-SA 3.0, leída en la fuente (`README_HF.md`) | 2.152 fotos de 536 hojas: 152 fotos sanas (36 hojas) y 2.000 enfermas (500 hojas) | Brillo, contraste y verdor **de la hoja**; objetivo `hoja_enferma` (0 sana, 1 enferma) | Fotos de laboratorio, sin variedades canarias, pocas sanas, solo dos enfermedades |
 
-- **Cliente:** agricultor o responsable técnico del cultivo de la papa o  patata.  
-- **Decisión que apoya:** decidir qué zonas del cultivo revisar o proteger y qué fotos enviar a inspección humana cuando haya dudas.  
-- **Qué pasa hoy sin el modelo:** la inspección visual manual en parcela exige más tiempo y puede verse afectada por el volumen de plantas o cambios de luz.
+Detalle en `plan_datos_licencias.md`. Solo datos reales.
 
-## 4\. Datos
+## 5. Métrica de éxito y baseline
+- **Métrica de negocio:** de cada 100 hojas enfermas, cuántas detecta (plagas que no se escapan) y, de cada 100 sanas, cuántas reconoce (visitas que no se pierden).
+- **Métrica técnica:** F1 macro, que trata igual a sanas y enfermas. La exactitud no sirve: decir siempre «enferma» acierta el 93 %. De apoyo: acierto en sanas, acierto en enfermas y AUC.
+- **Umbral de éxito acordado:** F1 macro por encima de 0,80 en validación por hoja, al menos 15 puntos por encima del baseline y menos de un 10 % de errores en los casos que el modelo dé por fiables.
+- **Baseline previsto:** decir siempre «enferma» (F1 macro 0,49 en validación) y una regla de una sola medida, «enferma si la hoja es poco verde» (0,73).
+- **Partición de los datos:** por hoja (hay unas 4 fotos de cada hoja): 70 % entrenamiento, 15 % validación y 15 % test, semilla 42, guardada en `data/particion_hojas.csv`. El test no se mira hasta tener candidato.
 
-- **¿Es legal usarla? (Licencia):** Licencia: CC BY-SA 4.0 Universal (Dominio Público), que permite copiar, modificar y usar los datos sin restricciones. El repositorio de GitHub no incluye un archivo LICENSE estándar en la raíz, por lo que conviene dejar anotado en plan\_datos\_licencias.md que la licencia CC BY-SA 4.0 proviene de la declaración original de los autores y está verificada explícitamente en su distribución oficial de Mendeley Data  
-- (*Creative Commons Attribution-ShareAlike 3.0*)&nbsp;  
-- **Fuente :** Repositorio oficial publicado en GitHub por Sharada P. Mohanty ([https\://github.com/spMohanty/PlantVillage-Dataset.git](https://github.com/spMohanty/PlantVillage-Dataset.git)), basado en el proyecto abierto PlantVillage (Penn State University y EPFL; publicación de referencia: Hughes & Salathé, 2015, arXiv:1511.08060). Para nuestro proyecto se usa exclusivamente la carpeta de imágenes originales a color (raw/color).  
-# Ficha del proyecto · Equipo 5 Green
-- **Tamaño y periodo:** Tamaño y periodo: del total de 54.306 imágenes RGB de 14 cultivos en 38 categorías del repositorio, nuestro proyecto utiliza exclusivamente el subconjunto a color (raw/color) de hojas de papa o patata (2.152 imágenes correspondientes a 536 hojas físicas distintas de las clases Potato___healthy, Potato___Early_blight y Potato___Late_blight), reducidas a variable objetivo binaria (hoja_enferma: 0 sana [152 fotos / 36 hojas] / 1 enferma [2.000 fotos / 500 hojas]), junto con descriptores básicos de imagen (brillo, contraste, verdor), trazabilidad (origen), agrupador (clave_hoja) y huella md5. Solo datos reales: no se emplean datos sintéticos.
-- **Límites:** `PlantVillage-Dataset` no recoge por sí solo todas las variedades de papa o patata ni las condiciones de niebla, viento o suelo de todas las islas; por eso es clave indicar cuándo no fiarse del modelo.
+## 6. Modelos previstos (≥ 3, incluyendo redes neuronales)
+- **Enfoque elegido y por qué:** el dato es una foto, pero hay muy pocas hojas sanas (36) para entrenar una red de imágenes y hay que poder explicar la respuesta. Se resumen las fotos en tres medidas de color de la hoja y se comparan modelos de tabla.
+1. Regresión logística  2. Árbol y bosque aleatorio  3. Boosting de árboles  4. Vecinos más cercanos  5. Red neuronal (`MLPClassifier`)
 
-## 5\. Métrica y baseline
+## 7. Demostrador previsto
+- **Tecnología:** Streamlit o Gradio. **Qué hará:** se sube la foto de una hoja de papa sobre fondo liso, contesta «sana» o «enferma» con su probabilidad y muestra el aviso «no fiarse, revisar» cuando duda.
+- **Plan B si falla la demo:** vídeo de 90 s.
 
-- **Métrica de negocio:** reducción del tiempo de criba visual y menor riesgo de actuar a ciegas en imágenes dudosas de papas canarias.  
-- **Partición (fijada antes de evaluar): SEMILLA = 42. Al existir ~4 fotos por cada hoja física (clave_hoja), se aplica partición estratificada y agrupada por hoja (StratifiedGroupKFold) para evitar fuga de datos: 70 % entrenamiento (1.548 imágenes, 385 hojas) · 15 % validación (304 imágenes, 76 hojas) · 15 % test reservado (300 imágenes, 75 hojas) en Sprint 14 (02_baseline.ipynb), y partición 80 % entrenamiento (1.721 imágenes) · 20 % test cerrado (431 imágenes) con validación cruzada agrupada de 5 folds en Sprint 15.
-Métricas técnicas: ROC-AUC como métrica principal de selección de modelos en Sprint 15, apoyada por F1_macro, Recall_sana y matriz de confusión para auditar el desequilibrio de clases (92,9 % enfermas vs. 7,1 % sanas).
-Umbral de éxito y resultados alcanzados: superar claramente al baseline (ROC-AUC = 0.500), logrando con el candidato elegido (RandomForest_prof6_Agrupado) ROC-AUC = 0.840 ± 0.019 en validación cruzada agrupada y ROC-AUC = 0.815 en test cerrado. Debido al desbalanceo extremo real (solo 7,1 % sanas), el F1_macro con umbral estándar (0.50) se sitúa en ~0.48. En los casos marcados como fiables (probabilidad fuera de [0.35, 0.65], contraste >= 0.10 y 0.20 <= brillo <= 0.85) se busca mantener una tasa de error < 10 %.
-Baselines evaluados: DummyClassifier (AUC = 0.500, F1_macro = 0.486), regla de umbral sobre verdor < 0.029 (F1_macro = 0.482) y Regresión Logística inicial (AUC = 0.716).
+## 8. Riesgos y mitigación
+| Riesgo | Tipo | Mitigación |
+|---|---|---|
+| El fondo de la foto delata la clase en PlantVillage: un modelo puede acertar sin mirar la hoja | datos / modelo | Usar solo medidas de la hoja y vigilar con una prueba que solo ve el fondo |
+| Fotos de laboratorio: en el campo canario puede fallar | datos / uso | Decirlo en la demo y probar con fotos propias en el Sprint 16 |
+| Contesta «sana» o «enferma» aunque la foto no sea de papa | uso | Aviso fijo en la demo y prueba con otras plantas en el Sprint 16 |
+| Muy pocas hojas sanas (36): las cifras sobre sanas son poco seguras | datos | Dar el acierto en sanas aparte y con su margen; conseguir más hojas sanas |
 
-## 6\. Modelos previstos
+*Clasificación preliminar AI Act: riesgo mínimo (apoyo a una decisión agrícola, con revisión humana) · ¿Datos personales? no*
 
-Baselines (DummyClassifier y regla de verdor) y modelos tabulares comparados en Sprint 15 sobre brillo, contraste, verdor y origen: LogisticRegression (AUC = 0.716), MLPClassifier (AUC = 0.541), HistGradientBoosting (AUC = 0.814) y RandomForest con profundidad máxima 6 (candidato elegido: RandomForest_prof6_Agrupado, AUC CV = 0.840, AUC Test = 0.815).
+## 9. Backlog inicial y objetivo de cada sprint
+- **Historias principales:** ficha y licencia, EDA, baseline, comparar modelos, evaluación y prueba con fotos propias, demostrador con aviso, memoria y defensa (14 historias en `backlog_y_sprints.md`).
+- **Objetivo S14:** plan cerrado, licencia leída en la fuente y baseline por hoja. · **Objetivo S15:** candidato elegido con validación y probado una vez en test. · **Objetivo S16:** evaluación, fotos propias, demostrador y memoria. · **Objetivo S17:** defensa.
 
-## 7\. Demostrador previsto
+---
+**Qué cambió respecto a la versión 1 y por qué**
+- **Tras la revisión del docente:** la partición pasó de aleatoria por foto a **por hoja**, porque hay varias fotos de cada hoja.
+- **Tras el EDA:** las medidas se toman **solo en la hoja**. En la foto entera el fondo ayudaba a adivinar la clase (hallazgo 2 de `01_eda.ipynb`).
+- **Se recupera la métrica original (F1 macro y su umbral).** El 03/12 se había cambiado por «AUC mayor que 0,5» después de ver los resultados; una métrica no se cambia después de verlos.
+- **Licencia corregida:** CC BY-SA 3.0, no «CC BY-SA 4.0» ni «dominio público».
 
-- **Tecnología:** aplicación sencilla en Python/Colab/interfaz ligera para subir una foto de hoja de papa, ver `sana` o `enferma` y mostrar un aviso claro de «no fiarse / revisar» si la confianza o el contraste son bajos.
-
-## 8\. Riesgos y mitigación
-
-- **No distingue si la imagen no es de patata:** Al ser un clasificador binario (`sana`/`enferma`), responderá igualmente ante otra planta. *Mitigación:* probar con 5–10 imágenes de otras plantas en S16, documentar el comportamiento y mostrar aviso obligatorio en la demo que solo vale para patatas..  
-- **Baja calidad visual o niebla/sombra en parcela:** comprobar contraste/confianza y activar `no_fiarse` para revisión humana.  
-- **Diferencia entre imágenes de referencia y variedades de papa o  patata:** documentar el límite de dominio y validar con muestras de otras clases de papa o patata.  
-- **Desequilibrio entre clases:** Desequilibrio extremo entre clases (92,9 % enfermas vs. 7,1 % sanas): penaliza el F1_macro (~0.48) pese al buen ROC-AUC (0.815). Mitigación: usar partición estratificada agrupada por hoja (clave_hoja), reportar F1_macro y Recall_sana con transparencia y aplicar ajuste de umbral en S16.
-  
-- **Clasificación preliminar AI Act / RGPD:** sin datos personales de personas; sistema de apoyo con supervisión humana ante dudas y transparencia sobre sus límites.
-
-## 9\. Backlog y objetivos por sprint
-
-- **Sprint 14:** cerrar ficha de patatas, plan de datos y licencias (`PlantVillage-Dataset`), `01_eda.ipynb`, `02_baseline.ipynb`, backlog, plan ético y repositorio.  
-- **Sprint 15:** entrenar y comparar al menos 3 modelos (incluida red neuronal) y registrar experimentos.  
-- **Sprint 16:** evaluación con gráficos, análisis de cuándo no fiarnos, demostrador y memoria técnica.  
-- **Sprint 17:** presentación (≤ 12 diapositivas), ensayo y defensa oral de todo el equipo.
-
-&nbsp;
+**Firmas del equipo (nombres):** *(pendiente: el equipo revisa y firma esta versión)* · **Respuesta del docente:** ☐ GO ☐ GO con cambios ☐ NO-GO

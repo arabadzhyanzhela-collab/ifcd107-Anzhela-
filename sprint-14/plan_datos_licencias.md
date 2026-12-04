@@ -1,83 +1,86 @@
-# Plan de datos y licencias · Equipo 5 Green (Actualizado S15)
+# Plan de datos y licencias · Equipo 5 Green
 
-**Proyecto:** ¿Hoja sana o enferma, y cuándo no fiarnos del modelo? Papas · **Responsable de datos:** Andri · **Última actualización:** 03/12/2026
+**Proyecto:** ¿Hoja de papa sana o enferma, y cuándo no fiarnos del modelo? · **Responsable de datos:** Andrii · **Última actualización:** 04/12/2026
 
-> Sin licencia clara no hay proyecto (R2). Este proyecto utiliza exclusivamente datos reales; los cuadernos prohíben el uso de datos sintéticos.
+> Sin licencia clara no hay proyecto (R2). Este proyecto usa solo datos reales.
 
-## 1. Inventario de fuentes y contraste de licencia
+## 1. Inventario de fuentes
+| ID | Nombre del conjunto | Fuente / enlace | Fecha de descarga | Licencia | ¿Permite uso académico / redistribución? | Formato y tamaño | ¿Datos personales? |
+|---|---|---|---|---|---|---|---|
+| D1 | PlantVillage-Dataset, carpetas de papa (`Potato___healthy`, `Potato___Early_blight`, `Potato___Late_blight`), en color y con el fondo en negro | https://github.com/spMohanty/PlantVillage-Dataset, versión `7f7ecc7` (commit del 05/02/2026) | 04/12/2026, con `sprint-14/descargar_datos.py` | **CC BY-SA 3.0** | Sí a las dos cosas, citando a los autores y compartiendo con la misma licencia lo que se redistribuya | 2.152 fotos JPG de 256 × 256 px en color y sus 2.152 recortes; unos 75 MB | no |
 
-| ID | Nombre del conjunto | Fuente / enlace original | Fecha de descarga | Licencia contrastada y condiciones | ¿Permite uso académico / redistribución? | Formato y tamaño | ¿Datos personales? |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| D1 | PlantVillage-Dataset (subconjunto patata: `Potato___healthy`, `Potato___Early_blight`, `Potato___Late_blight`) | Repositorio GitHub: [https://github.com/spMohanty/PlantVillage-Dataset](https://github.com/spMohanty/PlantVillage-Dataset) (dataset original: Hughes & Salathé, 2015, *PlantVillage*) | 27/11/2026 (descargado vía `git sparse-checkout` en `01_eda.ipynb` y `02_baseline.ipynb`) | **CC BY 4.0 (Dominio Público)** según la declaración original de los autores (verificada también como CC BY-SA 4.0 en Mendeley Data), lo que permite usar, modificar y redistribuir sin restricciones. Se deja constancia de esta verificación ya que el repositorio de GitHub carece de un archivo `LICENSE` estándar en la raíz. | **Sí para uso académico y entrenamiento** citando la fuente; **no subimos las imágenes crudas a nuestro GitHub** (solo los cuadernos y el CSV resumen `datos/inventario_papas_pv.csv`). | Imágenes JPG RGB (`256×256` px; **2.152 imágenes** pertenecientes a **536 hojas físicas** en las 3 clases de patata) | No |
+**Cómo se comprobó la licencia.** El repositorio de la fuente no tiene fichero `LICENSE`. La licencia está declarada en su fichero `README_HF.md` (línea `license: cc-by-sa-3.0`). `descargar_datos.py` y `01_eda.ipynb` leen esa línea en cada ejecución y se detienen si cambia. Las versiones anteriores de este plan decían «CC BY-SA 4.0», «CC BY 4.0» y «dominio público»: ninguna de las tres era correcta.
 
-**Declaración explícita sobre datos sintéticos:**
-- El dataset único y real del proyecto es **`PlantVillage-Dataset` (`https://github.com/spMohanty/PlantVillage-Dataset`)**, descargado mediante `git sparse-checkout` en `01_eda.ipynb` y `02_baseline.ipynb`, junto con su mapeo oficial de hojas físicas (`leaf-map.json`).
-- Ambos cuadernos detienen su ejecución automáticamente (`assert`) si no encuentran los datos reales, garantizando que **nunca se utilizan datos sintéticos** en ninguna fase del proyecto.
+**Qué obliga a hacer la licencia.**
+- Citar a los autores (apartado 7) en el README, la memoria y la presentación.
+- Las fotos **no se suben** al repositorio: se descargan con el script.
+- Las tablas que salen de las fotos (`data/inventario_papas_pv.csv` y `data/particion_hojas.csv`) sí se suben, con la cita y con la misma licencia CC BY-SA 3.0 (`data/README.md`).
 
 ## 2. Descripción de las variables (diccionario de datos)
+Fichero `data/inventario_papas_pv.csv`: una fila por foto, 2.152 filas y 17 columnas, sin nulos.
 
 | Variable | Tipo | Unidad | Significado | Valores válidos | % nulos |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `archivo` | texto (`str`) | — | Nombre del fichero de imagen en `PlantVillage-Dataset` (excluida de `X`) | `.JPG`, `.jpg` | 0 % |
-| `subcarpeta` | categórica (`str`) | — | Nombre de la subcarpeta original de `PlantVillage-Dataset` (excluida de `X`) | `Potato___healthy`, `Potato___Early_blight`, `Potato___Late_blight` | 0 % |
-| `clave_hoja` | categórica (`str`) | — | Identificador único de la hoja física extraído de `leaf-map.json` (usado para agrupar particiones; excluida de `X`) | 536 identificadores únicos (ej. `Potato___healthy:::16.0`) | 0 % |
-| `hoja_enferma` | binaria (`int`) | `0` / `1` | Variable objetivo tras reducción binaria (`0` = `Potato___healthy`, `1` = `Early_blight` o `Late_blight`) | `0` (sana) o `1` (enferma) | 0 % |
-| `ancho` / `alto` | entero (`int`) | píxeles (`px`) | Dimensiones espaciales de la imagen | `256 × 256` px (100 % uniforme) | 0 % |
-| `brillo` | numérico (`float`) | `[0, 1]` | Media normalizada de intensidad RGB (`mean([R, G, B])`) | `[0.316, 0.630]` (`< 0.20` o `> 0.85` marca baja fiabilidad) | 0 % |
-| `contraste` | numérico (`float`) | `[0, 1]` | Desviación estándar normalizada de intensidad RGB | `[0.104, 0.277]` (`< 0.10` marca baja fiabilidad) | 0 % |
-| `verdor` | numérico (`float`) | `[-1, 1]` | Índice cromático `(G - R) / (G + R + 1e-5)` | `[-0.097, 0.097]` | 0 % |
-| `md5` | texto (`str`) | hash hex | Huella MD5 del archivo de imagen para detectar duplicados exactos | Hash hexadecimal de 32 caracteres | 0 % |
-| `origen` | categórica (`str`) | — | Etiqueta de trazabilidad del origen real del dato | `'PlantVillage-Dataset (real)'` | 0 % |
+|---|---|---|---|---|---|
+| `archivo` | texto | — | Nombre del fichero de la foto. No es variable de entrada | 2.152 nombres distintos | 0 % |
+| `subcarpeta` | categoría | — | Carpeta original (sana, tizón temprano o tizón tardío). Lleva la respuesta: no es variable de entrada | 3 valores | 0 % |
+| `hoja_enferma` | entero | 0 / 1 | **Objetivo.** 0 = sana, 1 = enferma (tizón temprano o tardío) | 0, 1 | 0 % |
+| `clave_hoja` | texto | — | Hoja física a la que pertenece la foto (`leaf-map.json`). Solo se usa para repartir | 536 valores | 0 % |
+| `ancho`, `alto` | entero | píxeles | Tamaño de la foto | 256 × 256 en todas | 0 % |
+| `md5` | texto | — | Huella del fichero, para detectar fotos idénticas | 32 caracteres | 0 % |
+| `brillo`, `contraste`, `verdor` | número | 0 a 1 (verdor: −1 a 1) | Medidas de la **foto entera**. Solo para la regla de calidad de la foto y para comparar | brillo 0,32 a 0,63 · contraste 0,10 a 0,28 · verdor −0,10 a 0,10 | 0 % |
+| `brillo_hoja`, `contraste_hoja`, `verdor_hoja` | número | 0 a 1 (verdor: −1 a 1) | Las mismas medidas **solo en la hoja**. **Son las variables de entrada de los modelos** | brillo 0,22 a 0,61 · contraste 0,06 a 0,23 · verdor −0,08 a 0,24 | 0 % |
+| `brillo_fondo`, `contraste_fondo`, `verdor_fondo` | número | 0 a 1 (verdor: −1 a 1) | Las mismas medidas **solo en el fondo**. Solo para vigilar la fuga del fondo | brillo 0,35 a 0,74 · contraste 0,06 a 0,31 · verdor −0,12 a 0,03 | 0 % |
+| `frac_hoja` | número | 0 a 1 | Parte de la foto que ocupa la hoja | 0,24 a 0,73 | 0 % |
 
-## 3. Informe de calidad del dato (resumen real del EDA)
+- **Brillo:** media de los tres colores. **Contraste:** desviación típica de los colores. **Verdor:** `(G − R) / (G + R)`, positivo si domina el verde.
+- La hoja se separa del fondo con la copia de cada foto que trae PlantVillage con el fondo en negro (`raw/segmented`).
 
-| Aspecto | Hallazgo real | Acción tomada y justificación |
-| :--- | :--- | :--- |
-| **Nulos y corruptos** | **0** valores nulos en metadatos y **0** ficheros corruptos entre las 2.152 imágenes. | Validación automática de integridad al leer cada imagen con `PIL.Image` y conversión explícita a RGB. |
-| **Duplicados** | **0** duplicados de fila y **0** imágenes idénticas detectadas mediante hash `md5` del fichero. | Verificación sistemática por hash `md5` antes de exportar `datos/inventario_papas_pv.csv`. |
-| **Agrupación por hoja física** | Las **2.152 imágenes** salen de solo **536 hojas físicas distintas** (~4 fotos por hoja: 534 hojas con 4 fotos, 1 hoja con 7 fotos y 1 hoja con 9 fotos; 0 hojas con clases mezcladas). | **Hallazgo crítico:** usar `StratifiedGroupKFold` agrupando por `clave_hoja` para evitar fuga de datos entre entrenamiento y validación/test. |
-| **Valores imposibles / outliers** | **0** imágenes (0,0 %) con bajo contraste (`< 0,10`) y **0** imágenes (0,0 %) con brillo extremo (`< 0,20` o `> 0,85`) debido a la iluminación controlada de laboratorio de PlantVillage. | Se mantiene la regla de calidad visual para producción en campo y se complementa la regla `no_fiable` con la zona de probabilidad dudosa (`[0.35, 0.65]`). |
-| **Formatos y tipos** | **2.152** imágenes RGB uniformes (`256×256` px en `raw/color/`) y variables numéricas derivadas (`brillo`, `contraste`, `verdor`). | Conversión explícita a formato RGB, validación de dimensiones (`256 × 256`) y escalado con `StandardScaler` dentro de `Pipeline`. |
-| **Sesgo de muestreo** (¿quién o qué falta?) | `PlantVillage-Dataset` contiene hojas individuales fotografiadas sobre fondo liso en condiciones controladas; faltan variedades locales de papa canaria, hojas en planta entera y condiciones de campo (niebla, sombra, tierra volcánica). | Documentar el límite «no es papa» y el dominio de laboratorio en `ficha_proyecto.md`, y realizar prueba fuera de `PlantVillage` en S16. |
-| **Desequilibrio de clases** | Clase `enferma (1)`: **92,9 %** (**2.000** imágenes; **500** hojas: 250 `Early_blight` y 250 `Late_blight`) frente a clase `sana (0)`: **7,1 %** (**152** imágenes; **36** hojas). | Usar partición estratificada agrupada, seleccionar modelos mediante `ROC-AUC` y auditar el impacto real con `F1_macro` y `Recall_sana`. |
-| **Fuga de datos potencial** | Las columnas `subcarpeta`, `archivo` y `clave_hoja` contienen información directa o indirecta de la etiqueta (`healthy` / `blight`), y existen varias tomas por hoja. | Excluir `archivo`, `subcarpeta` y `clave_hoja` de las variables predictoras `X`; usar `clave_hoja` únicamente como grupo en `StratifiedGroupKFold`. |
+Fichero `data/particion_hojas.csv`: una fila por hoja (536), con `clave_hoja`, `hoja_enferma`, `n_fotos`, `pliegue` (0 a 6) y `conjunto` (`entrenamiento`, `validacion` o `test`).
+
+## 3. Informe de calidad del dato (resumen del EDA)
+| Aspecto | Hallazgo | Acción tomada y justificación |
+|---|---|---|
+| Nulos | Ninguno en las 17 columnas; ninguna foto ilegible | Nada que limpiar |
+| Duplicados | Ninguna fila repetida ni foto idéntica (huella md5). Pero las 2.152 fotos son de 536 hojas: 534 hojas con 4 fotos, una con 7 y una con 9 | Reparto **por hoja**: todas las fotos de una hoja van al mismo conjunto |
+| Valores imposibles / outliers | Ninguna medida fuera de su rango. Ninguna foto con poco contraste (< 0,10) ni con brillo extremo (< 0,20 o > 0,85) | La regla de calidad de la foto no se activa nunca con estos datos: el aviso de «no fiarse» necesita además la duda del modelo |
+| Formatos y tipos | Todas las fotos en color y de 256 × 256 px. La hoja ocupa de media el 51 % de la foto (entre el 24 % y el 73 %) | Nada que convertir |
+| **Sesgo de muestreo** | Fotos de laboratorio: una hoja suelta sobre una mesa. Faltan hojas en la planta, variedades canarias y otras enfermedades. No hay fecha ni lugar | Límites escritos en la ficha y en los riesgos (R-02, R-03); prueba con fotos propias en el Sprint 16 |
+| Desequilibrio de clases | 92,9 % de fotos enfermas (2.000) y 7,1 % sanas (152). Solo 36 hojas sanas | Métrica F1 macro y acierto en sanas aparte; se prueba a dar más peso a las sanas |
+| **Fuga de datos potencial** | (1) Fotos de la misma hoja en dos conjuntos. (2) El nombre del fichero y la carpeta llevan la respuesta. (3) **El fondo delata la clase:** midiendo solo el fondo, el verdor separa sanas de enfermas con AUC 0,86 (en la hoja, 0,94) | (1) Reparto por hoja. (2) Fuera de las variables. (3) Los modelos usan solo las medidas de la hoja; en el Sprint 15 se prueba un modelo que solo ve el fondo |
 
 ## 4. Linaje del dato (de dónde viene y qué le hemos hecho)
-
 ```
-1. Fuente original: https://github.com/spMohanty/PlantVillage-Dataset (raw/color/Potato___* y leaf-map.json)
-   ↓
-2. Descarga automática: git sparse-checkout integrado en 01_eda.ipynb y 02_baseline.ipynb (filtra únicamente las 3 carpetas Potato___* y leaf-map.json)
-   ↓
-3. Reducción de clases y extracción de características (01_eda.ipynb): Potato___healthy -> 0 (sana); Potato___Early_blight y Potato___Late_blight -> 1 (enferma); cruce con leaf-map.json (clave_hoja), verificación MD5 y cálculo de brillo, contraste y verdor -> datos/inventario_papas_pv.csv
-   ↓
-4. Partición agrupada por hoja y baselines (02_baseline.ipynb, SEMILLA=42): StratifiedGroupKFold (70% train / 15% val / 15% test) -> Dummy, regla de verdor (< 0.0288), Regresión Logística y regla de fiabilidad
-   ↓
-5. Experimentación y selección de candidato (Colab Sprint 15, SEMILLA=42): comparación de modelos tabulares y auditoría de fugas (StratifiedGroupKFold por clave_hoja) -> RandomForest_prof6_Agrupado exportado en modelo_candidato.joblib y metadatos.json
+Fuente: github.com/spMohanty/PlantVillage-Dataset, versión 7f7ecc7
+   → descarga de las carpetas de papa (color y recorte), leaf-map.json y README_HF.md   [sprint-14/descargar_datos.py]
+   → comprobación: 152 + 1.000 + 1.000 fotos de cada tipo, huella del contenido y licencia
+   → inventario: una fila por foto, con las medidas de la foto, de la hoja y del fondo      [sprint-14/01_eda.ipynb → data/inventario_papas_pv.csv]
+   → reparto por hoja en 7 trozos: test, validación y entrenamiento                         [sprint-14/01_eda.ipynb → data/particion_hojas.csv]
+   → baseline                                                                               [sprint-14/02_baseline.ipynb]
+   → modelos, candidato y test                                                              [sprint-15/03_modelos.ipynb]
 ```
+- Script de descarga / preparación: `sprint-14/descargar_datos.py`.
+- **Huella (hash) del conjunto final:** inventario `3ef955b5` · reparto `3136f8fa` (primeros 8 caracteres del SHA-256 de cada fichero). Huella de las fotos descargadas: en `descargar_datos.py`.
+- ¿Se puede recrear todo desde el README? **Sí.** Comprobado el 04/12/2026 desde un clon limpio con las versiones de `requirements.txt`: el inventario y el reparto salen idénticos.
 
-- **Cuadernos de descarga y preparación:** `01_eda.ipynb` y `02_baseline.ipynb` (mediante `git sparse-checkout`).  
-- **Huella (hash) del conjunto tabular (`inventario_papas_pv.csv`):** `dd7ab1f3` (registrada en `metadatos.json` y `registro.csv`).  
-- **¿Se puede recrear todo desde el README?** **Sí**, ejecutando `01_eda.ipynb`, `02_baseline.ipynb` y el cuaderno del Sprint 15 con `SEMILLA = 42` y las versiones registradas (`Python 3.13.18`, `numpy 2.4.6`, `pandas 2.2.3`, `scikit-learn 1.6.1`).
-
-## 5. Partición y umbral de éxito
-
-- **Estrategia:** partición estratificada y agrupada por hoja física (`StratifiedGroupKFold`, `random_state=42`) usando `clave_hoja` como grupo, garantizando que todas las fotografías de una misma hoja pertenezcan al mismo subconjunto.  
+## 5. Partición de datos
+- **Estrategia:** por grupos. El grupo es la hoja (`clave_hoja`), porque hay varias fotos de cada una. Estratificada: la misma proporción de sanas y enfermas en cada trozo. `StratifiedGroupKFold` con 7 trozos y semilla 42.
 - **Tamaños:**
-  - En **Sprint 14 (`02_baseline.ipynb`):** entrenamiento **71,9 %** (1.548 imágenes / 385 hojas) · validación **14,1 %** (304 imágenes / 76 hojas) · test reservado **13,9 %** (300 imágenes / 75 hojas).
-  - En **Sprint 15:** entrenamiento **80 %** (1.721 imágenes) · test cerrado **20 %** (431 imágenes), con validación cruzada agrupada de 5 folds (`StratifiedGroupKFold(n_splits=5)`).
-- **Métricas y umbral de éxito:**
-  - **`ROC-AUC` (métrica de selección en S15):** superar claramente al azar (`0.500`) y a los modelos lineales (`0.716`), logrando **`0.840 ± 0.019`** en validación cruzada agrupada y **`0.815`** en test cerrado con el modelo candidato (`RandomForest_prof6_Agrupado`).
-  - **`F1_macro` y `Recall_sana` (métricas de control de desbalanceo):** monitorizar la capacidad real de detección de la clase minoritaria `sana` (7,1 % del dataset), dejando documentado que con umbral estándar (`0.50`) el `F1_macro` se sitúa en **`~0.48`** y se optimizará mediante ajuste de umbral en S16.
-  - **Tasa de error `< 10 %`** en el subconjunto marcado como **fiable** tras aplicar el filtro de incertidumbre (`probabilidad` fuera de `[0.35, 0.65]`, `contraste >= 0.10` y `0.20 <= brillo <= 0.85`).
+
+| Conjunto | Trozos | Fotos | Hojas | Fotos sanas (hojas) |
+|---|---|---|---|---|
+| Entrenamiento | 2 a 6 | 1.548 (71,9 %) | 385 | 120 (28) |
+| Validación | 1 | 304 (14,1 %) | 76 | 16 (4) |
+| Test | 0 | 300 (13,9 %) | 75 | 16 (4) |
+
+  **El test no se toca hasta que haya un modelo candidato**, y entonces se mira una sola vez. En el Sprint 15 los trozos 1 a 6 se turnan para hacer de validación (validación cruzada de 6 pliegues), para no depender de las 4 hojas sanas de un solo trozo.
+- **Justificación de por qué evita fugas:** ninguna hoja está en dos conjuntos (lo comprueba una aserción en cada cuaderno). El reparto se fija en el EDA **antes** de mirar qué medidas separan las clases, y ese análisis usa solo el entrenamiento.
+- **Por qué se guarda en un fichero:** con la misma semilla, `StratifiedGroupKFold` reparte distinto de una versión de scikit-learn a otra (comprobado con la 1.6.1 y la 1.9.1). Con el fichero, todo el equipo compara con las mismas hojas.
+- **Límite conocido:** el test y la validación solo tienen 4 hojas sanas cada uno. Cualquier cifra sobre hojas sanas medida ahí tiene mucho margen de error.
 
 ## 6. Privacidad y RGPD
-
-- **¿Hay datos personales?** **No.**  
-- **¿Hay datos de menores, salud, biometría u otras categorías especiales?** **No** (imágenes de hojas vegetales).  
-- **Datos que no subiremos al repositorio (en `.gitignore`):** `datos/`, `data/`, `PlantVillage-Dataset/`, `*.jpg`, `*.png`, `*.h5`, `*.pt`.
+- ¿Hay datos personales? **No.** Son fotos de hojas, sin personas, sin lugar y sin fecha.
+- ¿Hay datos de menores, salud, biometría u otras categorías especiales? **No.**
+- Datos que **no** subiremos al repositorio: las fotos de PlantVillage (`data/PlantVillage-Dataset/`, en `.gitignore`) y cualquier foto sin licencia clara. Las fotos propias del Sprint 16 no deben mostrar personas ni llevar la ubicación en sus metadatos.
 
 ## 7. Atribución y cita (pegar tal cual en la memoria)
-
-> Mohanty, S. P., Hughes, D. P., & Salathé, M. (2016). *Using Deep Learning for Image-Based Plant Disease Detection*. Frontiers in Plant Science, 7:1419. Repositorio de datos *PlantVillage-Dataset*: [https://github.com/spMohanty/PlantVillage-Dataset](https://github.com/spMohanty/PlantVillage-Dataset) (consultado el 27/11/2026; sujeto a los términos y licencia indicados en el repositorio original).
-
+> Mohanty, S. P., Hughes, D. P. y Salathé, M. (2016). *Using Deep Learning for Image-Based Plant Disease Detection*. Frontiers in Plant Science, 7:1419. Datos: *PlantVillage-Dataset*, https://github.com/spMohanty/PlantVillage-Dataset (versión `7f7ecc7`, consultada el 04/12/2026). Licencia CC BY-SA 3.0.

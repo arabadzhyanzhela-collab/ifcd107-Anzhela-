@@ -1,32 +1,85 @@
-# Registro de riesgos éticos e IA Responsable · Equipo 5 Green
+# Plan ético y registro de riesgos · Equipo 5 Green
 
-**Proyecto:** ¿Hoja sana o enferma, y cuándo no fiarnos del modelo? (Hojas de papa · Brief 2\)  
-**Responsable de IA Responsable (S14):** Miguel (revisado por Cristina y Anzhela)  
-**Última actualización:** 30/11/2026
+**Proyecto:** ¿Hoja de papa sana o enferma, y cuándo no fiarnos del modelo? · **Responsable de IA responsable:** Cristina (rol de la ficha; por confirmar por el equipo) · **Versión vigente:** S15 (04/12/2026)
 
-## 1\. Checklist de IA Responsable (Sprint 14\)
+> Este documento actualiza el checklist de IA responsable del Sprint 1 para el proyecto final (requisito R6). Se rellenó en el Sprint 14, se revisa aquí al cierre del Sprint 15 y se cierra al final del Sprint 16 con evidencias. Cada respuesta se apoya en algo que se puede comprobar en el repositorio.
 
-| Dimensión | Estado S14 | Evidencia / Justificación |
-| :---- | :---: | :---- |
-| **Licencia y origen de datos** | Cumple | Dataset `spMohanty/PlantVillage-Dataset` contrastado con licencia `CC BY-SA 4.0` (`README_HF.md`), citado en ficha y plan de datos. No se redistribuyen imágenes crudas en el repositorio. |
-| **Privacidad y RGPD** | Cumple | Sin datos personales ni categorías especiales (solo fotografías de hojas de papa). |
-| **Clasificación preliminar AI Act** | Cumple | Riesgo mínimo/limitado: herramienta de apoyo a la decisión agronómica sin efectos jurídicos sobre personas físicas, sujeta a transparencia y supervisión humana. |
-| **Sesgos y límites de dominio** | Cumple | Documentado el límite «no es papa canaria» y el fondo uniforme controlado de PlantVillage; planificada prueba fuera de dominio en S16. |
-| **Supervisión humana y explicabilidad** | Cumple | Regla explícita `no_fiarse` (incertidumbre, bajo contraste o brillo extremo) para derivar casos dudosos a revisión humana; mapa de calor (`explicacion_modelo.png`) planificado en S15. |
+## Parte A · Checklist ético (versión proyecto final)
+Estado: **✔** cumplido con evidencia · **◐** parcial · **✘** no cumplido · **n/a** no aplica. La columna S1 queda sin rellenar: el equipo debe copiar aquí sus respuestas del Sprint 1.
 
-2\. Clasificación regulatoria (RGPD y AI Act)
+### A1. Propósito y proporcionalidad
+| Pregunta | S1 | S14 | S15 | S16 | Evidencia |
+|---|---|---|---|---|---|
+| ¿Qué problema resolvemos y para quién? ¿Es necesario usar IA o basta una regla simple? | | ✔ | ✔ | | Ficha (2 y 3). La regla del verdor es el baseline (F1 macro 0,74); el candidato la mejora en 14,6 puntos |
+| ¿Qué pasa si el modelo falla? ¿Quién sale perjudicado? | | ✔ | ✔ | | Dar por sana una hoja enferma retrasa el tratamiento (R-05); dar por enferma una sana hace perder una visita (R-04) |
+| ¿Hay usos indebidos previsibles? ¿Qué **no** debe hacerse con el resultado? | | ◐ | ◐ | | No sirve para decidir un tratamiento sin que alguien mire la planta, ni para otras plantas (R-03). Pasa a la *model card* en el S16 |
 
-- **RGPD (Reglamento General de Protección de Datos):** No aplica tratamiento de datos personales (Art. 4.1 RGPD), ya que las imágenes muestran exclusivamente hojas de *Solanum tuberosum* y metadatos técnicos de imagen (`brillo`, `contraste`, `verdor`, `md5`). Si en el demostrador de S16 se subieran fotos propias en campo, se evitará capturar personas o metadatos EXIF de ubicación sin consentimiento.  
-- **AI Act (Reglamento Europeo de IA):** El sistema no encaja en prácticas prohibidas (Art. 5\) ni en sistemas de alto riesgo del Anexo III (no afecta a derechos fundamentales, empleo, salud humana o infraestructuras críticas). Se clasifica como **sistema de apoyo agronómico de riesgo mínimo** con obligaciones voluntarias de transparencia (Art. 50/52): informar claramente al usuario de que el modelo solo evalúa hojas de patata, mostrar la confianza y activar el aviso de **«no fiarse / revisar»**.
+### A2. Datos y privacidad (RGPD / LOPDGDD)
+| Pregunta | S1 | S14 | S15 | S16 | Evidencia |
+|---|---|---|---|---|---|
+| ¿Hay **datos personales**? | | ✔ | ✔ | | No: fotos de hojas, sin personas, lugar ni fecha. Plan de datos (6) |
+| ¿Base legal y finalidad claras? ¿Se informa a las personas? | | n/a | n/a | | No hay datos personales |
+| ¿Datos sensibles? | | n/a | n/a | | No |
+| ¿Se pueden reidentificar personas? | | n/a | n/a | | No |
+| ¿Licencia de los datos compatible con el uso? ¿Se ha citado la fuente? | | ✔ | ✔ | | CC BY-SA 3.0, leída en la fuente por `descargar_datos.py`. Cita en el plan de datos (7). Las 5 fotos de internet sin licencia se retiraron (R-08) |
+| ¿Se guardan datos de usuarios en el demostrador? | | n/a | n/a | | Se decide en el S16: la app no debe guardar las fotos que se suban |
 
-## 3\. Registro de riesgos específicos del proyecto
+### A3. Sesgo y equidad
+| Pregunta | S1 | S14 | S15 | S16 | Evidencia |
+|---|---|---|---|---|---|
+| ¿Quién falta o está infrarrepresentado en los datos? | | ✔ | ✔ | | EDA (10): faltan el campo, las variedades canarias y otras enfermedades; solo 36 hojas sanas |
+| ¿Hay variables proxy de atributos protegidos? | | n/a | n/a | | No hay personas. Sí hay un atajo parecido: el fondo de la foto delata la clase (R-01) |
+| ¿Se ha medido el rendimiento **por subgrupos**? | | ◐ | ✔ | | `03_modelos.ipynb` (9): en validación reconoce el 73 % de las fotos sanas, el 99 % del tizón temprano y el 99 % del tardío |
+| ¿Se han aplicado y evaluado medidas de mitigación? | | ◐ | ◐ | | Solo medidas de la hoja (evaluado, R-01). Dar más peso a las sanas (probado en 6 modelos del registro). Falta ajustar el corte en el S16 |
 
-| ID | Riesgo | Probabilidad | Impacto | Medida de mitigación | Responsable |
-| :---- | :---- | :---: | :---: | :---- | :---- |
-| R1 | **Límite «no es papa canaria» / fuera de dominio:** Al ser un clasificador binario (`sana`/`enferma`), responderá igualmente ante hojas de otras plantas (tomate, vid, etc.) o fotos que no son hojas. | Alta | Alto | Mostrar aviso obligatorio en la interfaz indicando que el modelo solo es válido para hojas de patata; realizar prueba con 5–10 imágenes de otras plantas y papa real en `test_real/` durante S16. | Miguel (S14) / Cristina (S16) |
-| R2 | **Brecha de dominio laboratorio vs. campo:** *PlantVillage* tiene fondo uniforme y luz controlada, mientras que en parcelas de Canarias hay tierra volcánica, viento, niebla y sombras. | Alta | Alto | Activar filtro automático `no_fiarse` ante brillo extremo (`< 0.20` o `> 0.85`), bajo contraste (`< 0.10`) o probabilidad dudosa (`[0.35, 0.65]`), y comprobar con mapas de calor en S15 que el modelo mira la lesión y no el fondo. | Cristina / Miguel |
-| R3 | **Fuga de datos por múltiples fotos de una misma hoja:** Las 2.152 imágenes provienen de 536 hojas distintas (\~4 fotos por hoja); un reparto aleatorio infla artificialmente las métricas. | Media | Alto | Agrupar estrictamente por hoja (`leaf-map.json` / `clave_hoja`) mediante `GroupShuffleSplit` (`70 / 15 / 15`, `SEMILLA = 42`) antes de entrenar cualquier modelo. | Andri / Cristina |
-| R4 | **Sesgo por desequilibrio de clases (92,9 % enfermas vs. 7,1 % sanas):** Un modelo trivial puede acertar el 92,9 % prediciendo siempre «enferma» y pasar por alto hojas sanas o viceversa. | Alta | Medio | Usar `F1_macro` como métrica principal (`≥ 0,80`) y desglosar matriz de confusión y errores por clase en validación y test. | Cristina |
-| R5 | **Falso negativo en tizón tardío o temprano:** Clasificar una hoja enferma como sana puede retrasar el tratamiento y propagar la plaga en el cultivo. | Media | Alto | Monitorizar específicamente `Recall` en `hoja_enferma` y recomendar inspección humana presencial siempre que salte la alerta `no_fiarse`. | Anzhela / Miguel |
+### A4. Transparencia y explicabilidad
+| Pregunta | S1 | S14 | S15 | S16 | Evidencia |
+|---|---|---|---|---|---|
+| ¿El usuario sabe que interactúa con un sistema de IA? | | n/a | n/a | | Se cumple en el demostrador (S16) |
+| ¿Se explica qué variables pesan y con qué límites? | | ✘ | ✔ | | `explicacion_modelo.png` y justificación (5): pesa sobre todo el verdor de la hoja |
+| ¿Se muestra la **incertidumbre**? | | ◐ | ◐ | | Regla de «no fiarse» medida en validación; todavía no protege bien a las hojas sanas (R-07) |
+| ¿Existe *model card*? | | ✘ | ✘ | | Sprint 16 |
 
-&nbsp;
+### A5. Supervisión humana y robustez
+| Pregunta | S1 | S14 | S15 | S16 | Evidencia |
+|---|---|---|---|---|---|
+| ¿Hay una persona que revisa las decisiones importantes y puede corregir? | | ✔ | ✔ | | El resultado es orientativo: decide quien cultiva o el técnico. Ficha (3) |
+| ¿Qué ocurre con entradas fuera de distribución? | | ✘ | ✘ | | Sin medir: contesta «sana» o «enferma» a cualquier foto (R-02, R-03). Prueba en el S16 |
+| ¿Se ha probado con datos reales distintos a los de entrenamiento? | | ✘ | ◐ | | Test de PlantVillage con hojas no vistas (una vez). Con fotos propias, pendiente (H9) |
+| ¿Hay riesgo de sobreconfianza del usuario? ¿Cómo se avisa? | | ◐ | ◐ | | Aviso «no fiarse, revisar» y probabilidad visible; cortes por ajustar (R-07) |
+
+### A6. Impacto y sostenibilidad
+| Pregunta | S1 | S14 | S15 | S16 | Evidencia |
+|---|---|---|---|---|---|
+| ¿Impacto social, laboral o ambiental? | | ✔ | ✔ | | No sustituye a nadie: ordena qué revisar. Todo el Sprint 15 se ejecuta en un minuto en un portátil |
+| ¿Se ha elegido el modelo más simple que cumple el objetivo? | | n/a | ✔ | | Regla de elección de `03_modelos.ipynb` (5): entre los empatados, el más simple (vecinos) |
+
+## Parte B · Clasificación normativa preliminar
+| Cuestión | Respuesta y justificación |
+|---|---|
+| ¿Trata datos personales? ¿De qué tipo? | No. Fotos de hojas de papa y medidas de color |
+| Base legal / finalidad (si aplica) | No aplica |
+| ¿Necesitaría una evaluación de impacto (EIPD)? | No: sin datos personales no hay tratamiento que evaluar. Si el demostrador guardara fotos con personas o ubicación, habría que revisarlo |
+| **Nivel de riesgo AI Act** | **Mínimo.** Apoya una decisión agrícola sobre plantas; no decide sobre personas ni está en los usos de alto riesgo. A comprobar con el docente antes de cerrar en el S16 |
+| Obligaciones que se derivan | Ninguna obligatoria. Por buena práctica: decir que la respuesta la da un modelo, enseñar la probabilidad y el aviso de «no fiarse», y documentar límites en la *model card* |
+| ¿El sistema toma o apoya **decisiones sobre personas**? | No |
+
+## Parte C · Registro de riesgos
+**Probabilidad (P)** e **impacto (I)** de 1 (bajo) a 3 (alto). **Nivel = P × I:** 1-2 bajo · 3-4 medio · 6-9 alto. Los responsables van por rol hasta que el equipo confirme los nombres.
+
+| ID | Riesgo (qué puede ir mal y a quién afecta) | Tipo | P | I | Nivel | Medida de mitigación | Responsable | Estado | **Cómo se evaluó la mitigación** |
+|---|---|---|---|---|---|---|---|---|---|
+| R-01 | **El fondo delata la clase.** En PlantVillage cada tanda de fotos tiene su mesa y su luz. Un modelo puede acertar sin mirar la hoja y fallar con cualquier otra foto | datos / modelo | 3 | 3 | 9 alto | Los modelos usan solo medidas de la hoja. Prueba fija con un modelo que solo ve el fondo (H3, H7) | Técnico | Mitigado en parte | `Bosque_solo_fondo` saca F1 macro 0,84 (AUC 0,94) sin ver la hoja: el atajo existe. El candidato no usa el fondo, y el tamaño de la hoja no delata nada (0,50). Queda un resto: la luz de cada tanda también cambia el brillo de la hoja |
+| R-02 | **Laboratorio frente a campo.** Hojas sueltas sobre una mesa; en una finca canaria hay tierra, sombras y otras variedades. El agricultor recibiría respuestas peores de lo que dicen las cifras | datos / uso | 3 | 3 | 9 alto | Aviso en la demo de que solo vale para una hoja sobre fondo liso. Prueba con 5 a 10 fotos propias (H9) | IA responsable | Abierto | Sin evaluar. La prueba del 03/12 con 5 fotos de internet no cuenta: se retiraron por no tener licencia |
+| R-03 | **No sabe decir «esto no es papa».** Contesta «sana» o «enferma» a cualquier foto, también con otra planta u otra enfermedad | uso | 3 | 2 | 6 alto | Aviso fijo en la demo. Prueba con fotos de otras plantas (H9) | IA responsable | Abierto | Sin evaluar |
+| R-04 | **Muy pocas hojas sanas (36).** El modelo reconoce peor las sanas, y lo que se mide sobre ellas es poco seguro. Una hoja sana dada por enferma es una visita perdida | datos / modelo | 3 | 2 | 6 alto | F1 macro como métrica; acierto en sanas aparte; pruebas dando más peso a las sanas (H7). Conseguir más hojas sanas (H9, H10) | Datos | Abierto | En validación reconoce 75 de cada 100 sanas. En test, 11 de 16 fotos (4 hojas): F1 macro 0,86, pero con un intervalo de 0,49 a 0,98 |
+| R-05 | **Hoja enferma dada por sana.** Retrasa el tratamiento y la plaga se extiende | uso | 2 | 3 | 6 alto | Vigilar el acierto en enfermas por separado y por enfermedad (H10). La respuesta es orientativa | Técnico | Mitigado en PlantVillage | Detecta 99 de cada 100 enfermas en validación y 281 de 284 en test. Tizón tardío, el más parecido a una hoja sana: 99 % en validación |
+| R-06 | **Separar la hoja del fondo en una foto nueva.** El modelo necesita medidas solo de la hoja. PlantVillage trae el recorte hecho; el demostrador tendrá que hacerlo. Si lo hace mal, las medidas no valen | técnico | 3 | 3 | 9 alto | La app pide fondo liso y separa la hoja por color; antes de usarla se comprueba con fotos de PlantVillage que salen medidas parecidas a las del inventario (H11) | Técnico | Abierto | Sin evaluar: es la primera tarea técnica del Sprint 16 |
+| R-07 | **El aviso de «no fiarse» da una confianza falsa.** Quien use la app puede fiarse de todo lo que no lleve aviso | uso | 2 | 2 | 4 medio | Enseñar siempre la probabilidad; ajustar los cortes de la regla con validación (H9) | IA responsable | Abierto | En validación avisa de 18 de los 53 fallos. Entre las fotos fiables falla el 1,9 %, pero entre las **sanas** que da por fiables falla el 23 % |
+| R-08 | **Licencias mal atribuidas.** La licencia de PlantVillage estaba escrita de tres formas, ninguna correcta, y se usaron 5 fotos de internet sin licencia | legal | 2 | 2 | 4 medio | Licencia leída en la fuente por el script. Solo fotos propias o con licencia escrita | Datos | Mitigado | `descargar_datos.py` se detiene si la licencia de la fuente cambia. Las 5 fotos y sus resultados ya no están en el repositorio |
+
+## Parte D · Cierre (final del Sprint 16)
+- ¿Qué riesgos altos quedaron mitigados y con qué evidencia? *(pendiente)*
+- ¿Qué riesgos **residuales** aceptamos y se comunican al cliente? *(pendiente)*
+- Limitaciones y usos no permitidos (pasan a la *model card* y a la memoria): *(pendiente)*
+- Fecha y firmas del responsable de IA responsable y del equipo: *(pendiente)*
