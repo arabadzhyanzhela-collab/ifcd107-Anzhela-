@@ -1,21 +1,53 @@
 {
-  "modelo": "RandomForest_prof6_Agrupado",
-  "entrenado": "2026-12-03",
+  "modelo": "Vecinos_15",
+  "tarea": "decir si la hoja de papa de una foto está sana (0) o enferma (1), con tres medidas de color tomadas solo en la hoja",
+  "entrenado": "2026-12-04",
   "semilla": 42,
-  "datos_hash": "dd7ab1f3",
-  "metrica": "AUC",
-  "valor_validacion": 0.84,
-  "valor_test": 0.815,
-  "variables": [
-    "brillo",
-    "contraste",
-    "verdor",
-    "origen"
+  "datos_hash": "3ef955b5",
+  "particion": {
+    "fichero": "data/particion_hojas.csv",
+    "hash": "3136f8fa",
+    "entrenado_con": "pliegues 1 a 6",
+    "test": "pliegue 0"
+  },
+  "metrica": "F1_macro",
+  "valor_validacion": 0.934,
+  "valor_cv": [
+    0.8881,
+    0.0378
   ],
+  "valor_test": 0.8596,
+  "intervalo_test_95": [
+    0.495,
+    0.979
+  ],
+  "otras_metricas_cv": {
+    "AUC": 0.9624,
+    "acierto_sanas": 0.7495,
+    "acierto_enfermas": 0.9901
+  },
+  "otras_metricas_test": {
+    "acierto_sanas": 0.6875,
+    "acierto_enfermas": 0.9894,
+    "AUC": 0.9188
+  },
+  "variables": [
+    "brillo_hoja",
+    "contraste_hoja",
+    "verdor_hoja"
+  ],
+  "clases": {
+    "0": "sana",
+    "1": "enferma"
+  },
+  "hiperparametros": {
+    "n_neighbors": 15
+  },
   "versiones": {
     "python": "3.13.18",
     "numpy": "2.4.6",
     "pandas": "2.2.3",
-    "scikit-learn": "1.6.1"
+    "scikit-learn": "1.6.1",
+    "joblib": "1.6.0"
   }
 }
