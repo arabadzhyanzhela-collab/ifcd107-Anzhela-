@@ -1,3 +1,8 @@
-# Añade aquí las bibliotecas que uses, una por línea. Ejemplo:
-# pandas
-# scikit-learn
+# Versiones registradas en sprint-15/metadatos.json y en los cuadernos del equipo
+numpy==2.4.6
+pandas==2.2.3
+scikit-learn==1.6.1
+joblib
+pillow
+matplotlib
+# TODO (equipo): fijar la version de joblib, pillow y matplotlib con `pip freeze` en el Colab
