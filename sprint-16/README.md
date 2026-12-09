@@ -36,8 +36,13 @@ Sprint16/
 ├── tests/                                 # Batería de pruebas automáticas
 │   └── test_logica.py                     # Tests unitarios con pytest (casos válidos, límites y errores)
 └── docs/                                  # Evidencias gráficas, autoevaluaciones y documentación
-    └── figuras/
-        └── analisis_errores_s16.png       # Gráfica comparativa antes/después de la mitigación
+│   └── figuras/
+│        └── analisis_errores_s16.png       # Gráfica comparativa antes/después de la mitigación
+├──autoevaluacion_miguel
+├──autoevaluacion_fran
+├──autoevaluacion_cristina
+├──autoevaluacion_cristina
+├──autoevaluacion_andrii
 ```
 
 ---
