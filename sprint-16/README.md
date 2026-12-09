@@ -20,6 +20,7 @@ Para que la aplicación local y las pruebas automáticas funcionen sin errores d
 
 ```text
 ├──Sprint16/
+├──README.md                                     # Documentación principal del sprint
 ├──Hoja sana o emferma
 │   ├──datos
 │   ├──sprint_15
@@ -42,7 +43,7 @@ Para que la aplicación local y las pruebas automáticas funcionen sin errores d
 │        └── figuras/
 │          └── analisis_errores_s16.png       # Gráfica comparativa antes/después de la mitigación
 │   ├──.gitignore
-│   ├── README.md                              # Documentación principal del sprint
+│   ├── README.md                              # Documentación principal de la app.
 ├──autoevaluacion_miguel
 ├──autoevaluacion_fran
 ├──autoevaluacion_cristina
