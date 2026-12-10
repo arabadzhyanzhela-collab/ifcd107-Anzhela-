@@ -21,7 +21,7 @@ Para que la aplicación local y las pruebas automáticas funcionen sin errores d
 ```text
 ├──Sprint16/
 ├──README.md                                     # Documentación principal del sprint
-├──Hoja sana o enferma                           # carpeta con App
+├──Hoja sana o emferma                           # carpeta con App
 │   ├──datos
 │   ├──sprint_15
 │   └──Sprint16
