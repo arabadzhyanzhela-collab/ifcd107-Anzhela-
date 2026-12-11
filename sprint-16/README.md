@@ -68,6 +68,23 @@ Marca **NO FIABLE** si el contraste es menor de 15, el brillo está fuera de 45�
 
 La primera versión del demostrador daba la misma respuesta a toda hoja (0,766) porque el modelo se entrenó con las medidas en escala 0–1 y la app las enviaba en escala 0–255; además el test se había repartido por foto y no por hoja, de modo que las 431 fotos de test tenían su hoja en el entrenamiento (AUC 0,837 y F1 0,602, inflados). Se corrigieron las dos cosas, se hizo que la app muestre «NO FIABLE» y se añadieron pruebas que fallan si el modelo vuelve a dar lo mismo a una hoja sana y a una enferma.
 
+## Revisión con la rúbrica
+
+
+**Revisado por:** Cristina · **Fecha:** 11/12/2026
+
+
+| Criterio | Nivel (1–4) | Prueba: una frase de lo que has comprobado |
+|---|---|---|
+| Corrección técnica | 3 | Clonado desde cero, pasan las `6` pruebas `pytest` y la app distingue sana/enferma con las métricas corregidas (`AUC = 0,737`, `F1_macro = 0,561`), aunque el test solo tiene `4` hojas sanas. |
+| Reproducibilidad | 3 | Seguí paso a paso el README de S16 en una carpeta nueva con Python 3.13 y la aplicación arrancó en `http://localhost:8501` sin errores. |
+| Análisis y comunicación al cliente | 3 | El README explica con claridad las limitaciones de medir la foto entera y por qué el umbral `0,31` prioriza detectar hojas enfermas. |
+| IA responsable | 3 | Probé contraste `5` en la app y comprobé que muestra el aviso `NO FIABLE` para derivar a revisión humana, además de declarar los fallos fuera de dominio. |
+
+
+**Lo primero que mejoraríamos:** Ampliar el conjunto de evaluación con más hojas sanas reales y añadir segmentación automática para separar la hoja del fondo antes de predecir.
+
+
 
  8. Equipo y contribuciones
 
