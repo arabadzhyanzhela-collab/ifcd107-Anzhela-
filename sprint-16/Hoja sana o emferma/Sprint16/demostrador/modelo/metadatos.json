@@ -1,5 +1,5 @@
 {
-  "nombre": "Detección de Hojas Enfermas en Cultivos de Patata · Equipo 5 Green",
+  "nombre": "Detección de Hojas Enfermas en Cultivos de Patata · Equipo 5 Green (S16 Mitigado)",
   "campos": {
     "ancho": {
       "tipo": "entero",
@@ -32,17 +32,21 @@
       "etiqueta": "Índice de verdor (G - R)"
     }
   },
-  "auc_test": 0.837,
-  "f1_macro_test": 0.602,
-  "n_entrenamiento": 1721,
+  "auc_test": 0.737,
+  "f1_macro_test": 0.561,
+  "umbral_decision": 0.31,
+  "n_entrenamiento": 1852,
   "tasa_enfermas_base": 0.929,
-  "entrenado": "2026-12-09",
+  "entrenado": "2026-12-11",
   "semilla": 42,
+  "huella_datos": "a407160c",
+  "reparto": "data/particion_hojas.csv (test = conjunto 'test'; ninguna hoja en entrenamiento y test)",
+  "escala_medidas": "0-255 (brillo, contraste y verdor = G-R)",
   "versiones": {
-    "python": "3.13.16",
-    "scikit-learn": "1.6.1",
+    "python": "3.13.18",
+    "numpy": "2.4.6",
     "pandas": "2.2.3",
-    "numpy": "2.4.6"
+    "scikit-learn": "1.6.1"
   },
-  "limitaciones": "Entrenado con hojas aisladas de patata (PlantVillage-Dataset: sana, tizón temprano y tizón tardío). No usar con otras especies ni sustituir la inspección agronómica en campo cuando haya duda."
+  "limitaciones": "Válido únicamente para hojas de patata (PlantVillage-Dataset: sana, tizón temprano y tizón tardío). Si el contraste es < 15, la luz es extrema o la probabilidad está en zona dudosa, derivar a revisión humana."
 }

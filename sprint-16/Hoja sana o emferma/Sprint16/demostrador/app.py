@@ -10,6 +10,7 @@ def obtener_modelo():
     return logica.cargar_modelo()
 
 modelo, meta = obtener_modelo()
+UMBRAL = float(meta.get("umbral_decision", 0.5))
 
 def extraer_caracteristicas_imagen(archivo_subido) -> dict:
     """Calcula ancho, alto, brillo, contraste e índice de verdor (G - R) desde una imagen."""
@@ -83,8 +84,8 @@ if enviar:
     else:
         res = logica.predecir_hoja(datos, modelo, meta)
         prob = res["probabilidad"]
-        fiable = res.get("fiable", True)
-        diagnostico = res.get("diagnostico", "ENFERMA" if prob >= 0.5 else "SANA")
+        fiable = not res["fiabilidad"].startswith("NO FIABLE")
+        diagnostico = "ENFERMA" if prob >= UMBRAL else "SANA"
 
         c1, c2 = st.columns(2)
         c1.metric("Probabilidad de enfermedad", f"{prob:.0%}")

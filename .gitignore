@@ -8,3 +8,8 @@ datos/
 data/PlantVillage-Dataset/
 **/test_real/*.jpg
 **/test_real/*.png
+
+# Python
+__pycache__/
+*.pyc
+.venv/
