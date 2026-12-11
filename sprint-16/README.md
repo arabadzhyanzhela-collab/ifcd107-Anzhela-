@@ -67,3 +67,18 @@ Marca **NO FIABLE** si el contraste es menor de 15, el brillo está fuera de 45�
 ## Qué se corrigió tras la revisión del 11/12/2026
 
 La primera versión del demostrador daba la misma respuesta a toda hoja (0,766) porque el modelo se entrenó con las medidas en escala 0–1 y la app las enviaba en escala 0–255; además el test se había repartido por foto y no por hoja, de modo que las 431 fotos de test tenían su hoja en el entrenamiento (AUC 0,837 y F1 0,602, inflados). Se corrigieron las dos cosas, se hizo que la app muestre «NO FIABLE» y se añadieron pruebas que fallan si el modelo vuelve a dar lo mismo a una hoja sana y a una enferma.
+
+
+ 8. Equipo y contribuciones
+
+
+| Integrante | Rol en el proyecto | Contribución principal en el Sprint 16 |
+|---|---|---|
+| **Anzhela** | Coordinación de entrega y documentación | Integración de enlaces de demostración, tabla de roles del equipo y revisión de documentación del demostrador. |
+| **Cristina** | Calidad, pruebas en limpio y riesgos | Prueba de instalación desde cero del README, validación de casos límite (`NO FIABLE`) y revisión con la rúbrica. |
+| **Miguel** | Auditoría de métricas y coherencia | Verificación de cifras entre `metadatos.json`, `sprint-16/README.md`, `model_card.md` y endpoint `/salud`. |
+| **Fran** | Demostración funcional y comunicación | Pruebas de interfaz en Streamlit (`st.warning` ante bajo contraste) y grabación del vídeo Plan B de 90 s. |
+| **Andrii** | Entorno técnico, datos y reproducción | Configuración de Python 3.13, descarga/verificación de datos y grabación del vídeo Plan B de 90 s. |
+
+
+
