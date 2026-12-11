@@ -20,6 +20,8 @@
 
 El test se miró una sola vez y solo tiene 4 hojas sanas: por eso el margen es tan ancho. Detalle en `sprint-15/justificacion_candidato.md` y `sprint-15/registro.csv`.
 
+> **Nota S16:** el demostrador de `sprint-16/` usa otro modelo (medidas de la imagen completa, porque la app no recibe la hoja recortada). Sus cifras, más bajas, están en `sprint-16/README.md` y `sprint-16/model_card.md`.
+
 ## 3. Estructura del repositorio
 ```
 .
@@ -28,7 +30,7 @@ El test se miró una sola vez y solo tiene 4 hojas sanas: por eso el margen es t
 ├── data/                      # inventario y reparto por hoja (las fotos se descargan, no se suben)
 ├── sprint-14/                 # ficha, plan de datos, 01_eda, 02_baseline, backlog, riesgos, descargar_datos.py
 ├── sprint-15/                 # 03_modelos, registro.csv, justificación, modelo, metadatos, explicación
-├── sprint-16/                 # (en curso: evaluación, demostrador, model card y memoria)
+├── sprint-16/                 # evaluación, demostrador, model card y autoevaluaciones
 ├── sprint-17/                 # (defensa)
 └── sprint-00/ … sprint-13/    # retos anteriores del curso
 ```
@@ -63,7 +65,13 @@ Tiempo total aproximado: 5 minutos. **Semilla fija:** `SEMILLA = 42` (primera ce
 Colab trae otras versiones de las bibliotecas. El reparto por hoja es el mismo, porque se lee de `data/particion_hojas.csv`. Comprobado también con scikit-learn 1.9.1, numpy 2.5.5 y pandas 3.1.2: salen las mismas cifras.
 
 ## 5. Cómo lanzar el demostrador
-*(Se rellena en el Sprint 16.)*
+```bash
+pip install -r requirements.txt
+pip install -r "sprint-16/Hoja sana o emferma/Sprint16/demostrador/requirements.txt"
+cd "sprint-16/Hoja sana o emferma/Sprint16/demostrador"
+python -m streamlit run app.py        # http://localhost:8501
+```
+Pruebas: `cd "sprint-16/Hoja sana o emferma/Sprint16" && python -m pytest -q` (6 pasan). Detalle, cifras y limitaciones en `sprint-16/README.md`. Vídeo plan B: *(enlace pendiente)*.
 
 ## 6. Datos y licencias
 | Conjunto | Fuente | Licencia | ¿Incluido en el repo? |

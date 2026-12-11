@@ -1,106 +1,69 @@
-# Sprint 16 · Evaluación Final, Mitigación y Demostrador Funcional
-**Equipo 5 Green** · Proyecto: *Detección de Hojas Enfermas en Cultivos de Patata*
+# Sprint 16 · Evaluación final, mitigación y demostrador · Equipo 5 Green
 
-Este directorio contiene el cierre, evaluación final, pruebas automáticas y demostrador interactivo (web y API) del modelo de clasificación binaria (`hoja_sana` vs. `hoja_enferma`) desarrollado a lo largo del proyecto sobre el conjunto de datos **PlantVillage-Dataset** (`inventario_papas_pv.csv`, `SEMILLA = 42`).
+**Proyecto:** ¿Hoja de papa sana o enferma, y cuándo no fiarnos del modelo? (Brief 2, Cultivos) · **Datos:** PlantVillage-Dataset, carpetas de papa (CC BY-SA 3.0) · **Semilla:** 42
 
----
+Este sprint añade un demostrador (app web y API) que dice si la foto de una hoja de papa parece sana o enferma, y avisa con «NO FIABLE» cuando conviene que lo mire una persona. Los Sprints 14 y 15 son la versión de referencia (ver `LEEME_REFERENCIA.md`); el modelo de este sprint es **otro**: usa medidas de la imagen completa porque una foto cualquiera no trae la hoja recortada.
 
-## 1. Evolución del Proyecto y Relación con Sprints Anteriores
+## Qué hay en esta entrega
 
-El demostrador de este sprint empaqueta y mejora los artefactos construidos en las etapas previas del equipo:
-* **Ingesta y Preparación de Datos (Sprints anteriores):** Extracción de métricas visuales tabulares (`ancho`, `alto`, `brillo`, `contraste`, `verdor`) a partir de 2.152 imágenes (~538 hojas de patata), identificando un fuerte desbalanceo natural hacia la clase enferma (~93 % de los registros).
-* **Modelado y Selección de Candidato (Sprint 15):** Entrenamiento y comparación de modelos tabulares, seleccionando `RandomForest_prof6` (`modelo_candidato.joblib`) como mejor equilibrio entre capacidad discriminativa y generalización.
-* **Evaluación Final y Mitigación (Sprint 16):** Aplicación de ajustes de umbral y reglas de abstención/confianza (`NO FIABLE` ante bajo contraste `< 15`, iluminación extrema o zonas de probabilidad dudosa) para reducir riesgos operativos y derivar casos inciertos a revisión humana.
+| Carpeta o fichero | Qué es |
+|---|---|
+| `Hoja sana o emferma/Sprint16/04_evaluacion_final_patatas.ipynb` | Evalúa el modelo en el test con intervalo, analiza errores por iluminación, prueba 3 mitigaciones y guarda `modelo_patatas.joblib` y `metadatos.json` |
+| `Hoja sana o emferma/Sprint16/S16_01_demostrador_patatas.ipynb` | Plantilla del demostrador (genera `logica.py`, `app.py` y `api.py`). **No ejecutar A4, A9 y A11 sobre esta carpeta:** reescriben ficheros ya revisados |
+| `Hoja sana o emferma/Sprint16/demostrador/` | App Streamlit (`app.py`), API FastAPI (`api.py`), lógica (`logica.py`), modelo y metadatos |
+| `Hoja sana o emferma/Sprint16/tests/` | 6 pruebas `pytest` |
+| `Hoja sana o emferma/datos/` | Inventario de fotos y reparto por hoja (`particion_hojas.csv`) |
+| `Hoja sana o emferma/Sprint16/docs/` | Figuras y el vídeo de respaldo (ver abajo) |
+| `autoevaluacion_*.md` | Una por persona |
 
----
+## Cómo lanzar el demostrador
 
-## 2. Estructura de Carpetas del Sprint 16
+Requisitos: Python **3.13** (probado con 3.13.18), `git`, Linux o Windows, sin GPU.
 
-Para que la aplicación local y las pruebas automáticas funcionen sin errores de rutas, el directorio del Sprint 16 mantiene la siguiente organización:
-
-```text
-├──Sprint16/
-├──README.md                                     # Documentación principal del sprint
-├──Hoja sana o emferma                           # carpeta con App
-│   ├──datos
-│   ├──sprint_15
-│   └──Sprint16
-│     ├── 04_evaluacion_final_patatas.ipynb      # Notebook de evaluación final, mitigación y métricas
-│     ├── S16_01_demostrador_patatas.ipynb       # Notebook de construcción y verificación del demostrador
-│     ├── inventario_papas_pv.csv                # Dataset tabular de referencia (PlantVillage)
-│     ├── modelo_candidato.joblib                # Modelo base heredado del Sprint 15
-│     └── demostrador/                           # Aplicación local (Streamlit + FastAPI)
-│         ├── app.py                             # Interfaz web interactiva (entrada manual y subida de foto)
-│         ├── api.py                             # Endpoint REST para inferencia programática
-│         ├── logica.py                          # Validación de rangos, inferencia y reglas de fiabilidad
-│         ├── requirements.txt                   # Dependencias necesarias para ejecutar el demostrador
-│         └── modelo/                            # Artefactos finales exportados desde evaluación
-│             ├── modelo_patatas.joblib          # Modelo final mitigado listo para producción local
-│             └── metadatos.json                 # Esquema de campos, umbrales, tasa base y reglas de aviso
-│     ├── tests/                                 # Batería de pruebas automáticas
-│         └── test_logica.py                     # Tests unitarios con pytest (casos válidos, límites y errores)
-│     ├── docs/                                  # Evidencias gráficas, autoevaluaciones y documentación
-│        └── figuras/
-│          └── analisis_errores_s16.png       # Gráfica comparativa antes/después de la mitigación
-│   ├──.gitignore
-│   ├── README.md                              # Documentación principal de la app.
-├──autoevaluacion_miguel
-├──autoevaluacion_fran
-├──autoevaluacion_cristina
-├──autoevaluacion_cristina
-├──autoevaluacion_andrii
-```
-
----
-
-## 3. Guía Rápida para Arrancar la App en Local
-
-Cualquier miembro del equipo puede ejecutar el demostrador en su ordenador siguiendo estos pasos desde la terminal:
-
-### Paso 1: Situarse en la carpeta del demostrador
 ```bash
-cd ruta/a/Sprint16/demostrador
+git clone https://github.com/arabadzhyanzhela-collab/ifcd107-Anzhela-.git
+cd ifcd107-Anzhela-
+python3.13 -m venv .venv
+source .venv/bin/activate                 # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+pip install -r "sprint-16/Hoja sana o emferma/Sprint16/demostrador/requirements.txt"
+cd "sprint-16/Hoja sana o emferma/Sprint16/demostrador"
+python -m streamlit run app.py            # abre http://localhost:8501
 ```
 
-### Paso 2: Crear y activar un entorno virtual (recomendado)
-* **En Windows (CMD / PowerShell):**
-  ```cmd
-  python -m venv .venv
-  .venv\Scripts\activate
-  ```
-* **En macOS / Linux:**
-  ```bash
-  python3 -m venv .venv
-  source .venv/bin/activate
-  ```
+Pruebas automáticas (desde `Sprint16/`, no desde `demostrador/`):
 
-### Paso 3: Instalar dependencias
-Instala las librerías requeridas (incluyendo `pillow` y `numpy` para el cálculo automático de métricas al subir fotografías `.jpg`/`.png`):
 ```bash
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt pillow numpy
+cd "sprint-16/Hoja sana o emferma/Sprint16"
+python -m pytest -q                       # 6 pasan
 ```
 
-### Paso 4: Ejecutar las pruebas automáticas (opcional)
-Desde la raíz `Sprint16/`, verifica que toda la lógica de validación y predicción pasa los tests:
-```bash
-cd ..
-python -m pytest -q
-cd demostrador
-```
+API (opcional): `cd demostrador && python -m uvicorn api:app` y abre `http://127.0.0.1:8000/docs`.
+**Plan B:** vídeo de 90 s: *(enlace pendiente de añadir)*.
 
-### Paso 5: Lanzar la aplicación web con Streamlit
-```bash
-python -m streamlit run app.py
-```
-*(Si es la primera vez que ejecutas Streamlit y solicita un correo electrónico en consola, pulsa simplemente `Enter` para dejarlo en blanco).*
+## Resultados (test por hoja: 300 fotos de 75 hojas, solo 16 fotos sanas = 4 hojas)
 
-Abre en tu navegador la dirección local indicada (habitualmente **`http://localhost:8501`**).
+| | Valor |
+|---|---|
+| AUC en test | 0,737 |
+| F1 macro en test, con el umbral 0,31 elegido en validación cruzada por hoja | 0,561 |
+| Con el corte por defecto (0,50), sin mitigar | F1 macro 0,486 |
+| Acierto con el umbral 0,31 | 254 de 284 fotos enfermas · 5 de 16 sanas |
+| Validación cruzada por hoja (F1 macro) | sin mitigar 0,481 · pesos balanceados 0,605 · + umbral 0,639 · + filtro de fiabilidad 0,652 |
 
----
+**Con solo 4 hojas sanas en el test el margen es muy ancho** (IC 95 % del AUC del modelo sin mitigar: 0,646–0,869). Estas cifras son más bajas que las de S15 (`Vecinos_15`, F1 0,860) porque S15 mide solo la hoja recortada y aquí se mide la imagen completa, que es lo único que recibe la app.
 
-## 4. Funcionalidades del Demostrador y Limitaciones Conocidas
+## Cuándo no fiarse (lo que hace la app)
 
-* **Doble modo de entrada:** Permite introducir manualmente las 5 variables numéricas o subir una fotografía (`.jpg`, `.jpeg`, `.png`) para calcular automáticamente `ancho`, `alto`, `brillo`, `contraste` e índice de verdor (`G - R`).
-* **Sistema de alerta y fiabilidad:** Evalúa si los valores están dentro de rango y comprueba condiciones de calidad de imagen (`contraste < 15`, luz extrema o probabilidad dudosa), etiquetando el resultado como **`NO FIABLE`** cuando se recomienda revisión humana.
-* **Limitación de dominio y desbalanceo:** El modelo es una herramienta **orientativa** válida únicamente para hojas de patata bajo las condiciones de *PlantVillage-Dataset*. Debido al fuerte desbalanceo hacia la clase enferma (~93 %) y al uso de 5 métricas globales agregadas (sin análisis espacial de manchas ni segmentación de fondo), fotografías externas con fondos distintos o iluminación no controlada pueden generar falsas alertas de enfermedad.
+Marca **NO FIABLE** si el contraste es menor de 15, el brillo está fuera de 45–215 o la probabilidad está entre 35 % y 65 %. El diagnóstico «ENFERMA» se da desde el 31 % (el umbral elegido en validación cruzada), que favorece no dejar escapar hojas enfermas a costa de dar falsas alarmas en las sanas.
+
+## Limitaciones
+
+- Solo hojas de papa sueltas, fotografiadas como en PlantVillage (fondo liso). Con otra planta o un objeto contesta igualmente (en la prueba fuera de dominio, tomatera, vid, platanera y mano dieron entre 0,71 y 0,99 de «enferma»).
+- Las medidas son de toda la imagen, fondo incluido; el fondo puede delatar la clase (lo que S14 corrigió midiendo solo la hoja).
+- Pocas hojas sanas (152 fotos en total) y fotos de laboratorio, no de campo.
+- Es una ayuda orientativa; no sustituye mirar la planta.
+
+## Qué se corrigió tras la revisión del 11/12/2026
+
+La primera versión del demostrador daba la misma respuesta a toda hoja (0,766) porque el modelo se entrenó con las medidas en escala 0–1 y la app las enviaba en escala 0–255; además el test se había repartido por foto y no por hoja, de modo que las 431 fotos de test tenían su hoja en el entrenamiento (AUC 0,837 y F1 0,602, inflados). Se corrigieron las dos cosas, se hizo que la app muestre «NO FIABLE» y se añadieron pruebas que fallan si el modelo vuelve a dar lo mismo a una hoja sana y a una enferma.
