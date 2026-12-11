@@ -39,7 +39,7 @@ python -m pytest -q                       # 6 pasan
 ```
 
 API (opcional): `cd demostrador && python -m uvicorn api:app` y abre `http://127.0.0.1:8000/docs`.
-**Plan B:** vídeo de 90 s: [sprint-17/Detección de Hojas Enfermas · Patata](sprint-17/Detección de Hojas Enfermas · Patata - Google Chrome 2026-12-11 12-57-42.mp4).
+**Plan B:** vídeo de 90 s: [sprint-17/Detección de Hojas Enfermas · Patata](../sprint-17/Detección de Hojas Enfermas · Patata - Google Chrome 2026-12-11 12-57-42.mp4).
 
 ## Resultados (test por hoja: 300 fotos de 75 hojas, solo 16 fotos sanas = 4 hojas)
 
