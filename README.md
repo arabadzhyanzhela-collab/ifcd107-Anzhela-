@@ -71,7 +71,7 @@ pip install -r "sprint-16/Hoja sana o emferma/Sprint16/demostrador/requirements.
 cd "sprint-16/Hoja sana o emferma/Sprint16/demostrador"
 python -m streamlit run app.py        # http://localhost:8501
 ```
-Pruebas: `cd "sprint-16/Hoja sana o emferma/Sprint16" && python -m pytest -q` (6 pasan). Detalle, cifras y limitaciones en `sprint-16/README.md`. Vídeo plan B: *(enlace pendiente)*.
+Pruebas: `cd "sprint-16/Hoja sana o emferma/Sprint16" && python -m pytest -q` (6 pasan). Detalle, cifras y limitaciones en `sprint-16/README.md`. Vídeo plan B (34 s): [`sprint-17/Detección de Hojas Enfermas · Patata … .mp4`](sprint-17/Detecci%C3%B3n%20de%20Hojas%20Enfermas%20%C2%B7%20Patata%20-%20Google%20Chrome%202026-12-11%2012-57-42.mp4).
 
 ## 6. Datos y licencias
 | Conjunto | Fuente | Licencia | ¿Incluido en el repo? |

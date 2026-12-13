@@ -13,7 +13,8 @@ Este sprint añade un demostrador (app web y API) que dice si la foto de una hoj
 | `Hoja sana o emferma/Sprint16/demostrador/` | App Streamlit (`app.py`), API FastAPI (`api.py`), lógica (`logica.py`), modelo y metadatos |
 | `Hoja sana o emferma/Sprint16/tests/` | 6 pruebas `pytest` |
 | `Hoja sana o emferma/datos/` | Inventario de fotos y reparto por hoja (`particion_hojas.csv`) |
-| `Hoja sana o emferma/Sprint16/docs/` | Figuras y el vídeo de respaldo (ver abajo) |
+| `Hoja sana o emferma/Sprint16/docs/` | Figuras |
+| `../sprint-17/Detección de Hojas Enfermas · Patata … .mp4` | Vídeo de respaldo (plan B), 34 s |
 | `autoevaluacion_*.md` | Una por persona |
 
 ## Cómo lanzar el demostrador
@@ -39,7 +40,7 @@ python -m pytest -q                       # 6 pasan
 ```
 
 API (opcional): `cd demostrador && python -m uvicorn api:app` y abre `http://127.0.0.1:8000/docs`.
-**Plan B:** vídeo de 90 s: [Detección de Hojas Enfermas · Patata](../sprint-17/Detecci%C3%B3n%20de%20Hojas%20Enfermas%20%C2%B7%20Patata%20-%20Google%20Chrome%202026-12-11%2012-57-42.mp4)
+**Plan B:** vídeo de respaldo de 34 s (caso de demostración grabado en local): [Detección de Hojas Enfermas · Patata](../sprint-17/Detecci%C3%B3n%20de%20Hojas%20Enfermas%20%C2%B7%20Patata%20-%20Google%20Chrome%202026-12-11%2012-57-42.mp4)
 
 ## Resultados (test por hoja: 300 fotos de 75 hojas, solo 16 fotos sanas = 4 hojas)
 
